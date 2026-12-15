@@ -5,5 +5,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Vista previa de cada pull request (npx wrangler preview en Cloudflare)
+  "previews": {}
 }
