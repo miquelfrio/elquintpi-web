@@ -13,9 +13,9 @@ const excursions = [
   { title: "Ruta de los molinos", dist: "8 km", duration: "3 h", difficulty: "Media", cat: "senderismo", tags:["miradores","cultura"], desc: "Un itinerario rural entre arquitectura tradicional, viento y vistas abiertas al altiplano.", tone:"ochre", pin:[38,38] },
   { title: "Caminatas entre almendros", dist: "3 km", duration: "90 min", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Especialmente luminosa en floración: paseo fotográfico, picnic y degustación local opcional.", tone:"rose", pin:[51,52] },
   { title: "Subida al cerro de las Tres Piedras y descenso por la Muela", dist: "", duration: "", difficulty: "", cat: "senderismo", tags:["miradores","naturaleza"], desc: "Ruta a pie con subida al cerro de las Tres Piedras y bajada por la Muela, con vistas abiertas sobre el altiplano.", tone:"sky", pin:[55,33] },
-  { title: "Visita a La Graja", dist: "", duration: "", difficulty: "", cat: "cultura", tags:["naturaleza","familias"], desc: "Yacimiento de una alquería andalusí en el término de Higueruela, excavada en los últimos años.", tone:"terra", pin:[41,57] },
+  { title: "Visita a La Graja", dist: "", duration: "", difficulty: "", cat: "cultura", tags:["naturaleza","familias"], desc: "Yacimiento de una alquería andalusí en el término de Higueruela. Consulta en el Ayuntamiento si se puede visitar.", tone:"terra", pin:[41,57] },
   { title: "Observación de estrellas", dist: "7 km", duration: "2 h", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Cielos oscuros lejos de la ciudad: una manta, unos prismáticos y, en invierno, chocolate caliente.", tone:"night", pin:[61,43] },
-  { title: "Lagunas de Pétrola", dist: "", duration: "", difficulty: "", cat: "naturaleza", tags:["miradores","familias"], desc: "Laguna salada protegida, famosa por sus flamencos y otras aves acuáticas. Lleva prismáticos.", tone:"sun", pin:[49,30] },
+  { title: "Lagunas de Pétrola", dist: "", duration: "", difficulty: "", cat: "naturaleza", tags:["miradores","familias"], desc: "Laguna salada protegida, conocida por sus flamencos. Respeta las normas del espacio protegido y lleva prismáticos.", tone:"sun", pin:[49,30] },
   { title: "Castellar de Meca", dist: "", duration: "", difficulty: "", cat: "cultura", tags:["pueblos","miradores"], desc: "Ruinas ibéricas en lo alto de un cerro, con caminos tallados en la roca y grandes vistas.", tone:"stone", pin:[72,66] },
   { title: "Higueruela", dist: "", duration: "", difficulty: "", cat: "pueblos", tags:["cultura","familias"], desc: "El pueblo, a 2 km de El Quint Pi: un paseo por sus calles y su plaza.", tone:"wheat", pin:[29,45] },
   { title: "Bodegas locales y catas", dist: "12–30 km", duration: "2,5 h", difficulty: "Fácil", cat: "gastronomía", tags:["relax","cultura"], desc: "Bodegas de la zona con visitas y catas. Reserva directamente con cada bodega.", tone:"wine", pin:[22,58] },
@@ -67,7 +67,7 @@ function App() {
           <div className="heroCopy">
             <p className="eyebrow">Guía de la zona · Naturaleza, pueblos y mesa manchega</p>
             <h1>Descubre Higueruela y sus alrededores</h1>
-            <p className="subtitle">Nuestra guía de rutas, pueblos, miradores y bodegas para cuando vengas. Son ideas para ir por tu cuenta: no organizamos estas excursiones.</p>
+            <p className="subtitle">Nuestra guía de rutas, pueblos, miradores y bodegas para cuando vengas. Son ideas para ir por tu cuenta: El Quint Pi no organiza, guía ni vende estas excursiones.</p>
             <div className="heroActions">
               <button className="primary" onClick={() => document.getElementById('excursiones').scrollIntoView({behavior:'smooth'})}>Ver ideas</button>
               <button className="secondary" onClick={() => document.getElementById('mapa').scrollIntoView({behavior:'smooth'})}>Explorar mapa</button>
@@ -93,7 +93,7 @@ function App() {
       <section className="cardsSection" id="excursiones" aria-labelledby="cards-title">
         <div className="sectionHead">
           <div><p className="eyebrow dark">Ideas por tu cuenta</p><h2 id="cards-title">Qué ver y hacer cerca de Higueruela</h2></div>
-          <p>{visible.length} ideas. Datos aproximados: compruébalos antes de salir.</p>
+          <p>{visible.length} ideas. Información orientativa: comprueba accesos, horarios y permisos antes de salir, respeta la propiedad privada y los espacios protegidos, y hazlas bajo tu responsabilidad.</p>
         </div>
         <div className="cards">
           {visible.map((item, index) => <ExcursionCard key={item.title} item={item} index={index} onInfo={() => setSelected(item)} onReserve={reserve} />)}

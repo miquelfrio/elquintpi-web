@@ -2,55 +2,50 @@ import React from "react";
 import { sendRequest, SITE } from "../../shared/contact.js";
 const packs = [
   {
-    name: 'Experiencia Básica',
-    duration: '2 h 30 min',
-    people: '2–8 personas',
-    price: '58 € / persona',
-    tone: 'Monte y descubrimiento',
-    includes: ['Paseo trufero', 'Demostración con perro', 'Degustación de trufa negra', 'Bebida local'],
+    name: 'Visita a la trufera',
+    duration: 'Idea · sin fecha',
+    people: 'Grupos pequeños',
+    tone: 'Mientras crece la trufera',
+    includes: ['Paseo por la plantación de carrascas truferas', 'Cómo se cultiva la trufa', 'El trabajo del perro trufero'],
   },
   {
-    name: 'Experiencia Gourmet',
-    duration: '4 h',
-    people: '2–10 personas',
-    price: '128 € / persona',
-    tone: 'Gastronomía de temporada',
+    name: 'Salida trufera',
+    duration: 'Cuando haya cosecha',
+    people: 'Grupos pequeños',
+    tone: 'Dentro de unos tres años',
     featured: true,
-    includes: ['Búsqueda de trufa', 'Cocina de la trufa en directo', 'Comida de temporada', 'Vino de la zona'],
+    includes: ['Búsqueda con perro en nuestra finca', 'Extracción cuidadosa de la trufa', 'Explicación de su conservación'],
   },
   {
-    name: 'Fin de Semana Trufero',
-    duration: '2 días / 1 noche',
-    people: 'Parejas y grupos',
-    price: 'Desde 245 €',
-    tone: 'Escapada rural completa',
-    includes: ['Noche en La Casuta', 'Salida trufera', 'Cena con trufa', 'Paseo por el pinar'],
+    name: 'Mesa con trufa',
+    duration: 'Idea · sin fecha',
+    people: 'Grupos pequeños',
+    tone: 'Con un restaurante de la zona',
+    includes: ['Degustación servida por un restaurante con licencia', 'Producto de temporada'],
   },
 ];
 
 const gallery = [
-  { label: 'Trufa negra recién recolectada', className: 'g1' },
-  { label: 'Perro trufero en el monte mediterráneo', className: 'g2 tall' },
+  { label: 'Trufa negra', className: 'g1' },
+  { label: 'Perro trufero', className: 'g2 tall' },
   { label: 'Productos de la tierra', className: 'g3' },
   { label: 'Pinares y caminos de Higueruela', className: 'g4 wide' },
-  { label: 'Mesa gastronómica junto al fuego', className: 'g5' },
+  { label: 'El fuego de La Casuta', className: 'g5' },
   { label: 'Comidas bajo los pinos', className: 'g6 tall' },
 ];
 
 const faqs = [
-  ['¿Ya se puede reservar?', 'Todavía no. El trufiturismo es un proyecto que pondremos en marcha a medio plazo. Escríbenos y te avisaremos cuando abramos la primera temporada. Mientras tanto, puedes pedirnos trufa fresca en la página de productos.'],
-  ['¿Cuánto dura la experiencia?', 'Lo previsto es entre 2 horas y media y un fin de semana completo, según el formato. Siempre reservamos tiempo para paseo, explicación y degustación sin prisas.'],
-  ['¿Qué ropa se recomienda?', 'Calzado cómodo de campo, abrigo por capas y una prenda impermeable ligera en invierno. La finca está en entorno natural y el terreno puede estar húmedo.'],
-  ['¿Pueden venir niños?', 'Sí. Es una actividad muy sensorial para familias; recomendamos avisar la edad para adaptar el ritmo del paseo y la degustación.'],
-  ['¿Puedo traer mi mascota?', 'Por bienestar de nuestros perros truferos, las mascotas no participan en la salida. Si te alojas en La Casuta, tu perro puede quedarse allí descansando.'],
-  ['¿Cuál es la temporada de trufa negra?', 'La temporada principal de Tuber melanosporum suele ir de diciembre a marzo, dependiendo del clima y la maduración de cada campaña.'],
-  ['¿Qué ocurre si hay mal tiempo?', 'Si las condiciones impiden disfrutar la salida, se propone cambio de fecha o alternativa gastronómica bajo cubierta según disponibilidad.'],
+  ['¿Se puede reservar?', 'No. El trufiturismo es un proyecto no definitivo, a medio o largo plazo, y hoy no se ofrece ni se puede contratar. Si te interesa, escríbenos y te avisaremos si sale adelante.'],
+  ['¿Cuándo habrá trufa?', 'Nuestra trufera es joven: una hectárea de carrascas truferas junto a La Casuta. Esperamos la primera cosecha en unos tres años. Hasta entonces no tenemos trufa a la venta ni salidas con recolección.'],
+  ['¿Dónde se haría?', 'Solo en nuestra propia finca, nunca en montes ajenos o públicos.'],
+  ['¿Habría comida o degustación?', 'Solo si la sirve un restaurante o cocina con licencia. Nosotros no serviremos comidas sin las autorizaciones necesarias.'],
+  ['¿Cuál es la temporada de trufa negra?', 'La temporada principal de Tuber melanosporum suele ir de diciembre a marzo, según el clima y la maduración de cada campaña.'],
 ];
 
 function Button({ children, variant = 'primary', pack }) {
   const onClick = variant === 'ghost'
     ? () => document.getElementById('packs').scrollIntoView({ behavior: 'smooth' })
-    : () => sendRequest(`Hola, me interesa el trufiturismo${pack ? ` (${pack})` : ''} en El Quint Pi. Avisadme cuando esté disponible.`);
+    : () => sendRequest(`Hola, me interesa el trufiturismo${pack ? ` (${pack})` : ''} en El Quint Pi. Avisadme si el proyecto sale adelante.`);
   return <button className={`btn ${variant}`} type="button" onClick={onClick}>{children}</button>;
 }
 
@@ -179,17 +174,17 @@ function App() {
           <div className="hero-art" aria-hidden="true" />
           <div className="hero-inner reveal">
             <div>
-              <span className="eyebrow">Trufiturismo en preparación · Higueruela, Albacete</span>
-              <h1>Descubre el mundo de la trufa negra</h1>
-              <p className="sub">Adéntrate en el monte mediterráneo con perros truferos, descubre el ritual de la recolección y termina alrededor de la mesa con producto local y calma rural. Estamos preparando esta experiencia a medio plazo: todavía no se puede reservar.</p>
+              <span className="eyebrow">Proyecto no definitivo · Higueruela, Albacete</span>
+              <h1>Una trufera joven, un proyecto a largo plazo</h1>
+              <p className="sub">Junto a La Casuta crece una hectárea de carrascas truferas. Algún día nos gustaría enseñarla: su cultivo, el perro trufero y, cuando haya cosecha, la búsqueda de la trufa. Hoy es solo una idea: no se ofrece ni se puede reservar.</p>
               <div className="hero-actions">
-                <Button>Avísame cuando abra</Button>
-                <Button variant="ghost">Ver formatos previstos</Button>
+                <Button>Avísame si sale adelante</Button>
+                <Button variant="ghost">Ver las ideas</Button>
               </div>
             </div>
             <aside className="video-card" aria-label="Nuestros perros truferos">
               <div className="video-thumb"><span className="play" aria-hidden="true">▶</span></div>
-              <p>Nuestros perros truferos marcan la tierra; tú descubres la trufa. Después, a la mesa.</p>
+              <p>La idea: que el perro trufero marque la tierra y tú descubras cómo nace la trufa.</p>
             </aside>
           </div>
         </header>
@@ -198,16 +193,16 @@ function App() {
           <section id="experiencia">
             <div className="wrap">
               <div className="section-head reveal">
-                <div><p className="kicker">La experiencia</p><h2>Un encuentro íntimo con la tierra.</h2></div>
+                <div><p className="kicker">La idea</p><h2>Un encuentro íntimo con la tierra.</h2></div>
                 <p className="lead">El trufiturismo es una forma pausada y sensorial de comprender la trufa negra: su cultivo, su búsqueda con perros entrenados, la lectura del monte y el placer de degustarla en el momento exacto de temporada.</p>
               </div>
               <div className="experience-grid">
                 <article className="story large reveal">
-                  <div><h3>Perros truferos, monte y recolección real.</h3><p>La salida comienza con una introducción al terreno y al trabajo de los perros. Caminamos entre encinas, observamos señales del suelo y, cuando el perro marca, se extrae la trufa con cuidado para proteger el trufero.</p></div>
-                  <div><p>Después llega la parte gastronómica: aroma, conservación, laminado y degustación con productos de la zona. Una experiencia auténtica, en grupos pequeños y guiada por la familia, que conoce cada rincón de la finca.</p><div className="season"><span className="chip">Temporada: diciembre–marzo</span><span className="chip">Grupos reducidos</span><span className="chip">Producto local</span></div></div>
+                  <div><h3>Perro trufero y recolección en nuestra finca.</h3><p>Cuando la trufera produzca, la salida empezaría con una introducción al terreno y al trabajo del perro. Caminaríamos entre nuestras carrascas y, cuando el perro marque, se extraería la trufa con cuidado para proteger el trufero.</p></div>
+                  <div><p>Después, cómo se conserva y se lamina. Si hubiera degustación, la serviría un restaurante con licencia.</p><div className="season"><span className="chip">Temporada: diciembre–marzo</span><span className="chip">Primera cosecha: en unos 3 años</span><span className="chip">Solo en finca propia</span></div></div>
                 </article>
-                <article className="story reveal"><h3>Degustación</h3><p>Cata sencilla para entender intensidad, textura y maridajes de la trufa negra de invierno.</p></article>
-                <article className="story reveal"><h3>Gastronomía</h3><p>Platos sencillos de temporada pensados para respetar el aroma de la trufa.</p></article>
+                <article className="story reveal"><h3>Cultivo</h3><p>Cómo se planta y se cuida una trufera, y por qué tarda años en producir.</p></article>
+                <article className="story reveal"><h3>Gastronomía</h3><p>Si algún día hay mesa con trufa, la servirá un restaurante de la zona con licencia.</p></article>
               </div>
             </div>
           </section>
@@ -215,16 +210,14 @@ function App() {
           <section className="packs" id="packs">
             <div className="wrap">
               <div className="section-head reveal">
-                <div><p className="kicker">Formatos previstos</p><h2>Así queremos que vivas la trufa.</h2></div>
-                <p className="lead">Tres formatos pensados para parejas, familias y grupos pequeños. Son una propuesta: precios y contenidos pueden cambiar antes de abrir.</p>
+                <div><p className="kicker">Ideas</p><h2>Lo que nos gustaría hacer algún día.</h2></div>
+                <p className="lead">Son ideas sin fecha ni precio: pueden cambiar o no llegar a hacerse.</p>
               </div>
               <div className="pack-grid">
                 {packs.map((pack) => (
                   <article className={`pack ${pack.featured ? 'featured' : ''}`} key={pack.name}>
                     <small>{pack.tone}</small><h3>{pack.name}</h3>
                     <div className="meta"><span>{pack.duration}</span><span>{pack.people}</span></div>
-                    <div className="price">{pack.price}</div>
-                    <small style={{ display: "block", marginTop: -6, opacity: .75 }}>Precio previsto · aún no disponible</small>
                     <ul>{pack.includes.map((item) => <li key={item}>{item}</li>)}</ul>
                     <Button pack={pack.name}>Me interesa</Button>
                   </article>
@@ -246,14 +239,14 @@ function App() {
 
           <section id="faq">
             <div className="wrap faq">
-              <div><p className="kicker">Preguntas frecuentes</p><h2>Todo preparado antes de venir.</h2></div>
+              <div><p className="kicker">Preguntas frecuentes</p><h2>Lo que conviene saber.</h2></div>
               <div className="faq-list">{faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
             </div>
           </section>
 
           <section className="final">
             <div className="wrap cta reveal">
-              <div><p className="kicker">Lista de espera</p><h2>¿Quieres ser de los primeros en buscar trufa con nosotros?</h2><p>Escríbenos y te avisaremos cuando abramos la primera temporada. Sin compromiso.</p><Button>Avísame cuando abra</Button></div>
+              <div><p className="kicker">Lista de interés</p><h2>¿Te gustaría conocer la trufera algún día?</h2><p>Escríbenos y te avisaremos si el proyecto sale adelante. Sin compromiso.</p><Button>Avísame si sale adelante</Button></div>
             </div>
           </section>
         </main>

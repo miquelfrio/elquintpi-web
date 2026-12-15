@@ -9,8 +9,8 @@ const contactBtn = (c, text = "Escríbenos") =>
     ? `<a class="btn" href="mailto:${c.email}">${text} por email</a>`
     : `<a class="btn" href="/contacto/">${text}</a>`;
 
-const AVISAME = "Hola, me gustaría que me avisarais cuando abra El Quint Pi.";
-const avisaBtn = (c, text = "Avísame cuando abra", cls = "btn") =>
+const AVISAME = "Hola, me gustaría que me avisarais si el proyecto de El Quint Pi sale adelante.";
+const avisaBtn = (c, text = "Avísame si sale adelante", cls = "btn") =>
   c.whatsapp
     ? `<a class="${cls}" href="https://wa.me/${c.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(AVISAME)}" target="_blank" rel="noopener">${text}</a>`
     : `<a class="${cls}" href="/contacto/">${text}</a>`;
@@ -19,16 +19,16 @@ const soon = `<span class="tag-soon">Próximamente</span>`;
 export const pages = (c) => [
   {
     path: "/",
-    title: "Casa rural en Higueruela (Albacete) · Cabaña entre pinos | El Quint Pi",
+    title: "El Quint Pi · Cabaña centenaria entre pinos en Higueruela (Albacete)",
     description: "Cabaña centenaria entre pinos a 2 km de Higueruela (Albacete), con balsa centenaria, chimenea y sitio para tu perro. Proyecto de alojamiento rural y trufiturismo en preparación.",
     nav: "inicio",
     body: `
 <header class="hero">
   ${img("paisaje-altiplano", "Vista del altiplano de Higueruela al atardecer", "", true)}
   <div class="wrap">
-    <p class="eyebrow">Casa rural en preparación · Higueruela, Albacete</p>
+    <p class="eyebrow">Proyecto en estudio · Higueruela, Albacete</p>
     <h1>Una cabaña centenaria entre pinos, a 2 km de Higueruela.</h1>
-    <p>La antigua casa del hortelano de nuestra familia: balsa centenaria, chimenea, fauna, trufa negra en invierno y sitio para tu perro. Estamos preparando su apertura a medio plazo.</p>
+    <p>La antigua casa del hortelano de nuestra familia: balsa centenaria, chimenea, fauna y una trufera joven. Soñamos con abrirla algún día a quien quiera descansar aquí: es un proyecto no definitivo, a medio o largo plazo.</p>
     <div class="actions">${avisaBtn(c)}<a class="btn ghost" href="#experiencias">Ver qué preparamos</a></div>
   </div>
 </header>
@@ -49,13 +49,13 @@ export const pages = (c) => [
   <div class="wrap">
     <p class="eyebrow">Lo que estamos preparando</p>
     <h2>Un solo lugar, muchas formas de vivirlo.</h2>
-    <p style="max-width:720px;color:var(--muted)">El alojamiento y las experiencias son un proyecto a medio plazo y todavía no se pueden reservar. Si te interesa alguno, escríbenos y te avisaremos cuando abramos.</p>
+    <p style="max-width:720px;color:var(--muted)">Todo lo que ves aquí es un proyecto no definitivo, a medio o largo plazo. Nada está en servicio ni se puede contratar, y puede cambiar o no llegar a hacerse. Si te interesa, escríbenos y te avisaremos si sale adelante.</p>
     <div class="grid g3" style="margin-top:28px">
       <a class="card" href="/alojamiento/">${img("casuta-exterior", "La Casuta, cabaña de El Quint Pi")}<div class="body"><h3>La Casuta${soon}</h3><p>Refugio en el camino: la antigua cabaña del hortelano, con más de cien años de historia.</p></div></a>
       <a class="card" href="/retiros/">${img("pinar", "Pinar centenario de El Quint Pi")}<div class="body"><h3>Retiros${soon}</h3><p>Silencio para el alma: fines de semana para reconectar contigo y encontrar claridad.</p></div></a>
-      <a class="card" href="/trufiturismo/">${img("trufas", "Trufa negra recién recolectada")}<div class="body"><h3>Trufiturismo${soon}</h3><p>Vive la búsqueda del diamante negro con nuestros perros truferos.</p></div></a>
+      <a class="card" href="/trufiturismo/">${img("trufas", "Trufa negra recién recolectada")}<div class="body"><h3>Trufiturismo${soon}</h3><p>La idea: conocer nuestra trufera y el trabajo del perro trufero.</p></div></a>
       <a class="card" href="/excursiones/">${img("paisaje-molinos", "Campos y molinos de viento cerca de Higueruela")}<div class="body"><h3>Qué ver cerca</h3><p>Guía de rutas, miradores, pueblos con castillo y bodegas de la zona.</p></div></a>
-      <a class="card" href="/productos/">${img("productos-ecologicos", "Productos ecológicos de El Quint Pi")}<div class="body"><h3>Productos ecológicos</h3><p>Almendras de sol y la magia subterránea de la trufa.</p></div></a>
+      <a class="card" href="/productos/">${img("productos-ecologicos", "Almendras y productos de la tierra de El Quint Pi")}<div class="body"><h3>Productos de la tierra${soon}</h3><p>Almendra de cultivo tradicional y, en unos años, trufa de nuestra finca.</p></div></a>
       <a class="card" href="/nosotros/">${img("comida-pinos", "Comida familiar antigua en el pinar")}<div class="body"><h3>Nuestra historia</h3><p>Fruto del amor de una familia nació El Quint Pi.</p></div></a>
     </div>
   </div>
@@ -78,7 +78,7 @@ export const pages = (c) => [
       <p class="eyebrow">Entre pinos centenarios</p>
       <h2>Fauna autóctona</h2>
       <p>Un refugio, hogar y paraíso para la fauna del lugar: linces, zorros, ardillas, águilas, búhos reales y abubillas conviven aquí y pasan por El Quint Pi a beber de la balsa centenaria.</p>
-      <p style="display:flex;align-items:center;gap:14px"><img class="badge" src="/assets/img/pet-friendly-800.webp" alt="" width="72" height="72" loading="lazy"><span><b>Pet friendly.</b> Tu perro también será bienvenido en La Casuta.</span></p>
+      <p style="display:flex;align-items:center;gap:14px"><img class="badge" src="/assets/img/pet-friendly-800.webp" alt="" width="72" height="72" loading="lazy"><span><b>Pet friendly.</b> Si el proyecto sale adelante, nos gustaría que tu perro también fuera bienvenido.</span></p>
     </div>
     ${img("pinar", "Pinar centenario de El Quint Pi")}
   </div>
@@ -88,48 +88,48 @@ export const pages = (c) => [
   <div class="wrap split">
     ${img("trufas", "Trufas negras sobre una tabla de madera")}
     <div>
-      <p class="eyebrow">Del camino a la trufa</p>
-      <h2>Degusta el diamante negro de nuestra tierra</h2>
-      <p>Trufas frescas, recolectadas con pasión y conocimiento en los bosques que rodean nuestra cabaña, seleccionadas por su aroma y su potencia. Y estamos preparando la experiencia de buscarla con nuestros perros truferos.</p>
-      <div class="actions"><a class="btn" href="/productos/">Ver productos</a><a class="btn dark" href="/trufiturismo/">Trufiturismo</a></div>
+      <p class="eyebrow">Una trufera joven</p>
+      <h2>El diamante negro, sin prisas</h2>
+      <p>Junto a La Casuta hemos plantado una hectárea de carrascas truferas. Tardará unos tres años en dar su primera cosecha: hasta entonces no tenemos trufa a la venta. Mientras tanto, pensamos en cómo enseñar algún día su cultivo y el trabajo del perro trufero.</p>
+      <div class="actions"><a class="btn dark" href="/trufiturismo/">La idea del trufiturismo</a></div>
     </div>
   </div>
 </section>
 
 <section class="dark-band">
   <div class="wrap" style="text-align:center">
-    <h2>¿Te apetece conocerlo cuando abramos?</h2>
-    <p>Escríbenos y te avisaremos en cuanto el alojamiento y las experiencias estén en marcha. Sin compromiso.</p>
+    <h2>¿Te gustaría saber si sale adelante?</h2>
+    <p>Escríbenos y te avisaremos si el proyecto se hace realidad. Sin compromiso.</p>
     <div class="actions" style="justify-content:center">${avisaBtn(c)}<a class="btn ghost" href="/nosotros/">Conoce nuestra historia</a></div>
   </div>
 </section>`,
   },
   {
     path: "/alojamiento/",
-    title: "La Casuta · Cabaña rural con chimenea en Higueruela (Albacete) | El Quint Pi",
-    description: "La Casuta: antigua cabaña del hortelano con más de cien años, entre pinos a 2 km de Higueruela. Alojamiento rural sencillo que admitirá perros. En preparación.",
+    title: "La Casuta · Cabaña centenaria con chimenea en Higueruela (Albacete) | El Quint Pi",
+    description: "La Casuta: antigua cabaña del hortelano con más de cien años, entre pinos a 2 km de Higueruela. Proyecto no definitivo de alojamiento rural; hoy no se alquila.",
     nav: "alojamiento",
     body: `
 <div class="wrap page-head">
-  <p class="eyebrow">Alojamiento · Próximamente</p>
+  <p class="eyebrow">Proyecto de alojamiento</p>
   <h1>La Casuta</h1>
   <p>La antigua casa-cabaña del hortelano. Más de cien años de calor humano, barbacoas, paellas y alegría. Parada y recarga: aquí el descanso es lo importante.</p>
-  <p class="note">La Casuta todavía no está abierta al público: estamos preparando su apertura a medio plazo. Te contamos cómo será.</p>
+  <p class="note"><b>La Casuta no se alquila.</b> Hoy no tiene licencia de alojamiento turístico. Estudiamos legalizarla como alojamiento rural, un proyecto no definitivo a medio o largo plazo. Te contamos cómo es la casa, no un servicio que se pueda contratar.</p>
 </div>
 <section style="padding-top:0">
   <div class="wrap split">
     ${img("casuta-exterior", "Exterior de La Casuta entre vegetación", "", true)}
     <div>
-      <h2>Sencilla, auténtica y ecosostenible</h2>
+      <h2>Sencilla y auténtica</h2>
       <ul class="feat">
         <li><b>Cabaña centenaria</b>Un refugio rústico entre pinos, con la balsa centenaria a pocos pasos.</li>
         <li><b>Cocina de butano con nevera</b>Para cocinar a tu ritmo; y fuera, barbacoa y paellero de leña.</li>
-        <li><b>Energía solar básica</b>Agua y luz ecosostenibles. El agua del grifo no es potable: trae agua para beber.</li>
-        <li><b>Pet friendly</b>Tu perro será bienvenido en la cabaña. En las salidas truferas se queda descansando, por el bienestar de nuestros perros truferos.</li>
+        <li><b>Energía solar básica</b>Luz con placas solares. El agua del grifo no es potable.</li>
+        <li><b>Pet friendly</b>Si algún día abre, nos gustaría que los perros fueran bienvenidos.</li>
         <li><b>Chimenea</b>Para las noches de invierno del altiplano.</li>
         <li><b>A 2 km de Higueruela</b>Entre pinos centenarios, con la balsa y su fauna a pocos pasos.</li>
       </ul>
-      <div class="actions">${avisaBtn(c)}<a class="btn dark" href="/reservas/">Apuntarme a la lista de espera</a></div>
+      <div class="actions">${avisaBtn(c, "Avísame si sale adelante")}</div>
     </div>
   </div>
 </section>
@@ -149,35 +149,36 @@ export const pages = (c) => [
   },
   {
     path: "/productos/",
-    title: "Productos ecológicos: trufa negra y almendra | El Quint Pi",
-    description: "Trufa negra fresca y almendras ecológicas de Higueruela. Pedidos directos a la familia de El Quint Pi.",
+    title: "Productos de la tierra: almendra y trufa | El Quint Pi",
+    description: "Almendra de cultivo tradicional y una trufera joven en Higueruela. Hoy no vendemos productos.",
     nav: "productos",
     body: `
 <div class="wrap page-head">
-  <p class="eyebrow">Productos ecológicos</p>
+  <p class="eyebrow">Productos de la tierra · Proyecto</p>
   <h1>El sabor de la esencia</h1>
-  <p>Productos que son pura energía de la tierra: almendras de sol y la magia subterránea de la trufa.</p>
+  <p>Almendras de sol y, dentro de unos años, la trufa de nuestra finca.</p>
+  <p class="note"><b>Hoy no vendemos productos.</b> La venta necesitará antes los registros que exige la ley, y la trufera no dará cosecha hasta dentro de unos tres años.</p>
 </div>
 <section style="padding-top:0">
   <div class="wrap grid g2">
-    <article class="card">${img("trufas", "Trufa negra fresca", "", true)}<div class="body"><h3>Trufa negra fresca</h3><p>Recolectada en los bosques que rodean la cabaña, seleccionada por su aroma inconfundible. Ideal para risottos, pastas, huevos, carnes y salsas. Temporada: invierno.</p></div></article>
-    <article class="card">${img("productos-ecologicos", "Almendras, piñas y productos de la tierra")}<div class="body"><h3>Almendra ecológica</h3><p>Almendras de nuestros campos, cultivadas sin prisas y al sol del altiplano manchego.</p></div></article>
+    <article class="card">${img("trufas", "Trufa negra fresca", "", true)}<div class="body"><h3>Trufa negra${soon}</h3><p>Una hectárea de carrascas truferas plantadas junto a La Casuta. Esperamos la primera cosecha en unos tres años. La trufa negra se recoge en invierno.</p></div></article>
+    <article class="card">${img("productos-ecologicos", "Almendras, piñas y productos de la tierra")}<div class="body"><h3>Almendra de cultivo tradicional</h3><p>Almendras de nuestros campos, cultivadas sin prisas al sol del altiplano manchego.</p></div></article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap split">
     <div>
-      <h2>¿Por qué nuestras trufas?</h2>
+      <h2>Lo que queremos hacer</h2>
       <ul class="feat">
-        <li><b>Frescura garantizada</b>Recolectadas con cuidado y enviadas directamente para preservar todo su aroma.</li>
-        <li><b>Calidad premium</b>Solo seleccionamos las mejores piezas.</li>
-        <li><b>Sabor inolvidable</b>Un toque de lujo para cocineros profesionales, aficionados o para regalar.</li>
+        <li><b>Producto propio</b>Solo lo que salga de nuestra finca.</li>
+        <li><b>Cuando toque</b>La trufa, cuando la trufera produzca. Antes no venderemos nada.</li>
+        <li><b>Con todo en regla</b>Primero los registros sanitarios y de venta directa que pide la ley.</li>
       </ul>
     </div>
     <div>
-      <h2>Haz tu pedido</h2>
-      <p>Escríbenos indicando producto y cantidad y te confirmamos disponibilidad, precio y envío.</p>
-      <div class="actions">${contactBtn(c, "Pedir")}</div>
+      <h2>¿Te interesa?</h2>
+      <p>Si quieres que te avisemos cuando haya producto a la venta, escríbenos.</p>
+      <div class="actions">${avisaBtn(c, "Avísame")}</div>
     </div>
   </div>
 </section>`,
@@ -231,13 +232,13 @@ export const pages = (c) => [
   {
     path: "/contacto/",
     title: "Contacto | El Quint Pi",
-    description: "Contacta con El Quint Pi, cabaña centenaria entre pinos a 2 km de Higueruela (Albacete).",
+    description: "Contacta con El Quint Pi, proyecto en torno a una cabaña centenaria entre pinos a 2 km de Higueruela (Albacete).",
     nav: "contacto",
     body: `
 <div class="wrap page-head">
   <p class="eyebrow">Contacto</p>
   <h1>Hablemos</h1>
-  <p>Cuéntanos qué te interesa: una futura estancia, un retiro, una salida trufera o un pedido de productos. Te respondemos personalmente. El alojamiento y las experiencias abrirán a medio plazo: si quieres, te apuntamos para avisarte.</p>
+  <p>Cuéntanos qué te interesa: el proyecto, la casa, la historia o la zona. Te respondemos personalmente. El alojamiento y las experiencias son un proyecto no definitivo, a medio o largo plazo: si quieres, te avisamos si sale adelante.</p>
 </div>
 <section style="padding-top:0">
   <div class="wrap split">
@@ -248,7 +249,7 @@ export const pages = (c) => [
         ${c.email ? `<li><b>Email</b><a href="mailto:${c.email}">${c.email}</a></li>` : ""}
         <li><b>Dónde estamos</b>${c.direccion} · <a href="https://www.google.com/maps/search/?api=1&query=Higueruela%2C%20Albacete" target="_blank" rel="noopener">Ver en el mapa</a></li>
       </ul>
-      <div class="actions"><a class="btn" href="/reservas/">Apuntarme a la lista de espera</a></div>
+      <div class="actions"><a class="btn" href="/reservas/">Apuntarme a la lista de interés</a></div>
     </div>
     ${img("casuta-exterior", "La Casuta en primavera", "", true)}
   </div>
@@ -266,10 +267,21 @@ export const pages = (c) => [
   <p>En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información (LSSI-CE), se informa:</p>
   <h2>Titular</h2>
   <p>Titular: ${c.titular || "—"}<br>NIF: ${c.nif || "—"}<br>Domicilio: ${c.direccion}<br>${c.registro ? `Registro turístico: ${c.registro}<br>` : ""}Contacto: ${c.email || c.telefono || "—"}</p>
-  <h2>Uso del sitio</h2>
-  <p>Este sitio informa sobre el alojamiento y las experiencias de El Quint Pi. El alojamiento y las experiencias descritos son un proyecto en preparación y todavía no se pueden contratar. Las solicitudes enviadas desde la web son solo muestras de interés y no constituyen una reserva. Los precios mostrados son previsiones orientativas y pueden cambiar.</p>
+  <h2>Naturaleza del proyecto</h2>
+  <p>El Quint Pi es, por ahora, un <b>proyecto no definitivo a medio o largo plazo</b>. Esta web solo informa de una idea en estudio: el alojamiento, las experiencias, los retiros, las excursiones y los productos descritos <b>no están en servicio, no se ofrecen ni se pueden contratar</b>, y pueden cambiar o no llegar a realizarse.</p>
+  <p>La Casuta y el resto de edificios de la finca <b>no tienen licencia de alojamiento turístico</b> ni están inscritos en el Registro de Empresas y Establecimientos Turísticos de Castilla-La Mancha. No se alquilan. Si el proyecto sigue adelante, cualquier servicio se ofrecerá solo después de obtener las autorizaciones, inscripciones y seguros que exija la normativa, y sus datos de registro se publicarán aquí.</p>
+  <h2>Sin precios ni reservas</h2>
+  <p>Esta web no publica precios ni acepta reservas, pagos ni señales. Los mensajes que nos envíes (por ejemplo, la lista de interés) son solo muestras de interés: no crean ningún compromiso ni para ti ni para nosotros.</p>
+  <h2>Productos</h2>
+  <p>Hoy no vendemos productos. La trufera de la finca no dará cosecha hasta dentro de unos tres años, y cualquier venta futura se hará después de las inscripciones sanitarias y de venta directa que correspondan. No usamos la mención «ecológico», que exige certificación.</p>
+  <h2>Excursiones y zona</h2>
+  <p>La sección de excursiones es una guía informativa de lugares de la zona. El Quint Pi no organiza, guía ni vende estas actividades. Distancias, horarios y accesos son orientativos: compruébalos antes de ir, respeta las normas de los espacios protegidos y de los yacimientos y la propiedad privada, y hazlas bajo tu propia responsabilidad.</p>
+  <h2>Responsabilidad</h2>
+  <p>Cuidamos que la información sea correcta, pero puede contener errores o quedar desactualizada. No respondemos de los daños derivados de su uso ni de los contenidos de webs de terceros enlazadas.</p>
   <h2>Propiedad intelectual</h2>
-  <p>Los textos y fotografías de este sitio pertenecen a su titular y no pueden reproducirse sin autorización.</p>
+  <p>Los textos, fotografías e imágenes de este sitio, incluido el banner del libro «El gran lobo gris de Higueruela» de Miquel Hernández Espuig, pertenecen a sus titulares y no pueden reproducirse sin autorización.</p>
+  <h2>Legislación aplicable</h2>
+  <p>Este aviso se rige por la legislación española.</p>
 </div>`,
   },
   {
@@ -283,12 +295,18 @@ export const pages = (c) => [
   <h1>Política de privacidad</h1>
   <h2>Responsable</h2>
   <p>${c.titular || "—"} (NIF ${c.nif || "—"}), ${c.direccion}. Contacto: ${c.email || c.telefono || "—"}.</p>
-  <h2>Qué datos tratamos</h2>
-  <p>Esta web no tiene formularios que guarden datos ni usa cookies de seguimiento. Cuando nos escribes por WhatsApp o email, tratamos los datos que nos envías solo para responder a tu consulta o gestionar tu reserva (base legal: tu solicitud y, en su caso, el contrato).</p>
-  <h2>Conservación y derechos</h2>
-  <p>Conservamos los datos el tiempo necesario para atenderte y cumplir obligaciones legales. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al contacto indicado, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  <h2>Qué datos tratamos y para qué</h2>
+  <p>Esta web no tiene formularios que guarden datos. Los botones de «Avísame» y de la lista de interés abren WhatsApp o tu correo con un mensaje ya escrito, que solo se envía si tú lo mandas. Con los datos que nos envíes (nombre, teléfono o email y lo que nos cuentes) solo hacemos dos cosas: responderte y, si lo pides, avisarte si el proyecto sale adelante.</p>
+  <h2>Base legal</h2>
+  <p>Tu consentimiento, al escribirnos. Puedes retirarlo cuando quieras.</p>
+  <h2>Conservación</h2>
+  <p>Guardamos tu mensaje mientras el proyecto siga en estudio o hasta que nos pidas que lo borremos.</p>
+  <h2>Destinatarios</h2>
+  <p>No cedemos tus datos a nadie. Si nos escribes por WhatsApp o por email, esos servicios tratan los datos según sus propias políticas de privacidad.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al contacto indicado, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
   <h2>Cookies</h2>
-  <p>Este sitio no instala cookies propias ni de terceros con fines analíticos o publicitarios.</p>
+  <p>Este sitio no instala cookies propias ni de terceros. Las fuentes y las imágenes se sirven desde el propio sitio.</p>
 </div>`,
   },
   {
@@ -303,10 +321,10 @@ export const pages = (c) => [
 
 // Landings (React prerenderizado). Rutas y metadatos.
 export const landings = [
-  { dir: "trufiturismo", css: ".nav{position:absolute!important}.hero-art{background:linear-gradient(180deg,rgba(23,17,13,.55),rgba(23,17,13,.88)),url(/assets/img/trufas.webp) center/cover!important;mix-blend-mode:normal!important;opacity:1!important}.video-thumb{background:url(/assets/img/perro-trufero-800.webp) center/cover!important}.video-card .play{display:none!important}.pack:nth-child(1)::before{background:linear-gradient(transparent,rgba(23,17,13,.35)),url(/assets/img/pinar-800.webp) center/cover!important}.pack:nth-child(2)::before{background:linear-gradient(transparent,rgba(23,17,13,.35)),url(/assets/img/trufas-800.webp) center/cover!important}.pack:nth-child(3)::before{background:linear-gradient(transparent,rgba(23,17,13,.35)),url(/assets/img/casuta-exterior-800.webp) center/cover!important}", path: "/trufiturismo/", nav: "trufiturismo", title: "Trufiturismo en Albacete · Busca trufa negra con perros en Higueruela | El Quint Pi", description: "Trufiturismo con perros truferos en Higueruela (Albacete): paseo, recolección y degustación de trufa negra. Experiencia en preparación." },
-  { dir: "retiros", css: ".nav{position:absolute!important}a.brand{color:inherit!important;text-decoration:none!important}.landscape>*:not(.gallery-caption){display:none!important}.landscape-hero{background:url(/assets/img/paisaje-altiplano.webp) center/cover!important}.landscape-silence{background:url(/assets/img/flores-lilo-800.webp) center/cover!important}.landscape-forest{background:url(/assets/img/pinar-800.webp) center/cover!important}.landscape-premium{background:url(/assets/img/casuta-exterior-800.webp) center/cover!important}", path: "/retiros/", nav: "retiros", title: "Retiros espirituales en la naturaleza · Higueruela | El Quint Pi", description: "Retiros sencillos de silencio y bienestar entre pinos centenarios en Higueruela, Albacete. Proyecto en preparación." },
+  { dir: "trufiturismo", css: ".nav{position:absolute!important}.hero-art{background:linear-gradient(180deg,rgba(23,17,13,.55),rgba(23,17,13,.88)),url(/assets/img/trufas.webp) center/cover!important;mix-blend-mode:normal!important;opacity:1!important}.video-thumb{background:url(/assets/img/perro-trufero-800.webp) center/cover!important}.video-card .play{display:none!important}.pack:nth-child(1)::before{background:linear-gradient(transparent,rgba(23,17,13,.35)),url(/assets/img/pinar-800.webp) center/cover!important}.pack:nth-child(2)::before{background:linear-gradient(transparent,rgba(23,17,13,.35)),url(/assets/img/trufas-800.webp) center/cover!important}.pack:nth-child(3)::before{background:linear-gradient(transparent,rgba(23,17,13,.35)),url(/assets/img/casuta-exterior-800.webp) center/cover!important}", path: "/trufiturismo/", nav: "trufiturismo", title: "Trufiturismo en Higueruela (Albacete) · Proyecto | El Quint Pi", description: "Proyecto no definitivo de trufiturismo en una trufera joven de Higueruela (Albacete). Hoy no se ofrece ni se puede contratar." },
+  { dir: "retiros", css: ".nav{position:absolute!important}a.brand{color:inherit!important;text-decoration:none!important}.landscape>*:not(.gallery-caption){display:none!important}.landscape-hero{background:url(/assets/img/paisaje-altiplano.webp) center/cover!important}.landscape-silence{background:url(/assets/img/flores-lilo-800.webp) center/cover!important}.landscape-forest{background:url(/assets/img/pinar-800.webp) center/cover!important}.landscape-premium{background:url(/assets/img/casuta-exterior-800.webp) center/cover!important}", path: "/retiros/", nav: "retiros", title: "Retiros de silencio en la naturaleza · Higueruela · Proyecto | El Quint Pi", description: "Idea de retiros sencillos de silencio entre pinos centenarios en Higueruela (Albacete). Proyecto no definitivo: hoy no se ofrecen." },
   { dir: "excursiones", path: "/excursiones/", nav: "excursiones", title: "Qué ver cerca de Higueruela: rutas, pueblos y bodegas | El Quint Pi", description: "Qué ver cerca de Higueruela (Albacete): rutas a pie, las lagunas de Pétrola, Castellar de Meca, La Graja, bodegas y cielos de estrellas." },
-  { dir: "reservas", path: "/reservas/", nav: "reservas", title: "Lista de espera · Reservas | El Quint Pi", description: "El Quint Pi abrirá a medio plazo. Prepara tu estancia ideal y apúntate a la lista de espera sin compromiso." },
+  { dir: "reservas", path: "/reservas/", nav: "reservas", title: "Lista de interés | El Quint Pi", description: "El Quint Pi es un proyecto no definitivo. Cuéntanos qué te interesaría y te avisaremos si sale adelante. Sin reservas ni compromiso." },
 ];
 
 // Direcciones antiguas de WordPress → nuevas

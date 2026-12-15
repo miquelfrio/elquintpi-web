@@ -6,17 +6,15 @@ const retreats = [
     duration: "4 días · 3 noches",
     level: "Todos los niveles",
     seats: "Grupo reducido",
-    price: "desde 540€",
     image: "silence",
     description: "Una pausa profunda para escuchar el cuerpo, aquietar la mente y volver a lo esencial entre encinas, piedra y amaneceres lentos.",
-    includes: ["Meditación", "Yoga suave", "Silencio consciente", "Alimentación saludable", "Alojamiento"]
+    includes: ["Meditación", "Yoga suave", "Silencio consciente"]
   },
   {
     name: "Energía y Equilibrio",
     duration: "5 días · 4 noches",
     level: "Inicial / medio",
     seats: "Grupo reducido",
-    price: "desde 690€",
     image: "forest",
     description: "Un retiro activo y restaurador para renovar la energía vital a través de respiración, naturaleza y acompañamiento grupal.",
     includes: ["Respiración consciente", "Baños de bosque", "Sesiones grupales"]
@@ -26,10 +24,9 @@ const retreats = [
     duration: "3 días · 2 noches",
     level: "Todos los niveles",
     seats: "Grupo muy reducido",
-    price: "desde 820€",
     image: "premium",
-    description: "Dos noches sencillas entre pinos: descanso, cocina casera y saludable y prácticas guiadas al aire libre.",
-    includes: ["Estancia en La Casuta", "Cocina casera y saludable", "Meditación guiada", "Paseos por el pinar"]
+    description: "Un fin de semana sencillo entre pinos: descanso, silencio y prácticas guiadas al aire libre.",
+    includes: ["Meditación guiada", "Silencio", "Paseos por el pinar"]
   }
 ];
 
@@ -37,17 +34,15 @@ const dayPlan = [
   ["07:30", "Amanecer en silencio", "Meditación suave mirando al valle y té caliente de hierbas locales."],
   ["09:00", "Desayuno consciente", "Mesa compartida con producto de temporada, pan artesano y conversación lenta."],
   ["11:00", "Práctica corporal", "Yoga restaurativo, respiración y desbloqueo de tensiones acumuladas."],
-  ["13:30", "Comida vegetal", "Cocina saludable a la sombra de los pinos, sin prisas ni pantallas."],
+  ["13:30", "Pausa", "Tiempo libre a la sombra de los pinos, sin prisas ni pantallas."],
   ["17:00", "Naturaleza guiada", "Baño de bosque, paseo sensorial y ejercicios de presencia en Higueruela."],
   ["20:30", "Círculo de integración", "Meditación guiada, journaling y cierre íntimo antes del descanso."]
 ];
 
 const benefits = [
-  ["✦", "Reducción del estrés", "Regula el sistema nervioso con prácticas de presencia y respiración."],
-  ["☾", "Descanso mental", "Silencio, ritmos lentos y espacios sin notificaciones."],
-  ["◌", "Reconexión", "Tiempo para volver a escucharte sin exigencia ni ruido externo."],
-  ["≈", "Equilibrio emocional", "Acompañamiento humano y herramientas sencillas para sostenerte."],
-  ["⌁", "Naturaleza", "Paisaje rural, aire limpio y rutas suaves por el entorno de Higueruela."]
+  ["☾", "Silencio", "Ritmos lentos y espacios sin notificaciones."],
+  ["◌", "Tiempo para ti", "Tiempo para volver a escucharte sin exigencia ni ruido externo."],
+  ["⌁", "Naturaleza", "Paisaje rural, aire limpio y paseos suaves por la finca."]
 ];
 
 function LandscapeArt({ type, label }) {
@@ -76,12 +71,12 @@ function RetreatCard({ retreat, index }) {
         <p>{retreat.description}</p>
         <div className="retreat-meta">
           <strong>{retreat.seats}</strong>
-          <strong>{retreat.price} <small style={{ fontWeight: 400, opacity: .75 }}>(precio previsto)</small></strong>
+          <strong>Idea · sin fecha ni precio</strong>
         </div>
         <ul>
           {retreat.includes.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <button type="button" onClick={() => sendRequest(`Hola, me interesa el retiro "${retreat.name}" de El Quint Pi. Avisadme cuando esté disponible.`)}>Me interesa</button>
+        <button type="button" onClick={() => sendRequest(`Hola, me interesa el retiro "${retreat.name}" de El Quint Pi. Avisadme si sale adelante.`)}>Me interesa</button>
       </div>
     </article>
   );
@@ -90,7 +85,7 @@ function RetreatCard({ retreat, index }) {
 function onRetreatSubmit(e) {
   e.preventDefault();
   const f = new FormData(e.currentTarget);
-  sendRequest(`Hola, soy ${f.get("nombre")}. Quiero apuntarme a la lista de espera del retiro "${f.get("retiro")}" (${f.get("fechas")}), ${f.get("plazas")} plaza(s).${f.get("notas") ? "\nNotas: " + f.get("notas") : ""}`);
+  sendRequest(`Hola, soy ${f.get("nombre")}. Quiero apuntarme a la lista de interés del retiro "${f.get("retiro")}" (${f.get("fechas")}), ${f.get("plazas")} plaza(s).${f.get("notas") ? "\nNotas: " + f.get("notas") : ""}`);
 }
 
 function App() {
@@ -290,7 +285,7 @@ function App() {
             <a href="#filosofia">Filosofía</a>
             <a href="#retiros">Retiros</a>
             <a href="#dia">Un día</a>
-            <a href="#reservar">Lista de espera</a>
+            <a href="#reservar">Lista de interés</a>
           </div>
           <button className="nav-cta" type="button" onClick={() => sendRequest("Hola, quiero información sobre los retiros en El Quint Pi.")}>{SITE.whatsapp ? "WhatsApp" : "Contacto"}</button>
         </nav>
@@ -298,12 +293,12 @@ function App() {
         <header className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <span className="eyebrow">Proyecto en preparación · Higueruela</span>
+              <span className="eyebrow">Proyecto no definitivo · Higueruela</span>
               <h1>Reconecta contigo mismo</h1>
-              <p>Retiros sencillos de silencio y bienestar entre pinos centenarios. Estamos preparándolos a medio plazo: todavía no hay fechas ni se pueden reservar.</p>
+              <p>Retiros sencillos de silencio y bienestar entre pinos centenarios. Es una idea no definitiva, a medio o largo plazo: no hay fechas ni precios y no se pueden contratar.</p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#retiros">Ver qué preparamos</a>
-                <a className="btn btn-secondary" href="#reservar">Avísame cuando abra</a>
+                <a className="btn btn-secondary" href="#reservar">Avísame si sale adelante</a>
               </div>
               <div className="hero-note">Grupos reducidos, acompañamiento cercano y desconexión digital real.</div>
             </div>
@@ -319,11 +314,11 @@ function App() {
             <div className="intro-panel">
               <span className="section-kicker">Filosofía del retiro</span>
               <h2>Parar no es abandonar. Es volver.</h2>
-              <p>En Higueruela diseñamos experiencias íntimas donde lo valioso no está en el exceso, sino en el silencio, el paisaje, el tiempo amplio y la atención al detalle. Cada retiro integra prácticas contemplativas, cuerpo, alimentación saludable y naturaleza para que puedas descansar de verdad.</p>
+              <p>En Higueruela diseñamos experiencias íntimas donde lo valioso no está en el exceso, sino en el silencio, el paisaje, el tiempo amplio y la atención al detalle. Cada retiro integraría prácticas contemplativas, movimiento suave y naturaleza para que puedas descansar de verdad.</p>
             </div>
             <div className="principles">
               <div className="principle"><span>1</span><b>Desconexión digital</b><p>Rituales sin pantallas, espacios de silencio y horarios pensados para bajar el ritmo.</p></div>
-              <div className="principle"><span>2</span><b>Bienestar integral</b><p>Meditación, movimiento suave, descanso, alimentación y acompañamiento emocional.</p></div>
+              <div className="principle"><span>2</span><b>Calma</b><p>Meditación, movimiento suave y descanso. No son terapias ni sustituyen ningún tratamiento.</p></div>
               <div className="principle"><span>3</span><b>Naturaleza cercana</b><p>El entorno no es decorado: guía cada paseo, práctica y conversación.</p></div>
               <div className="principle"><span>4</span><b>Grupos reducidos</b><p>Experiencias para pocas personas, con atención personal y calma compartida.</p></div>
             </div>
@@ -333,8 +328,8 @@ function App() {
         <section id="retiros" aria-labelledby="retreats-title">
           <div className="container">
             <div className="section-head">
-              <div><span className="section-kicker">Retiros previstos</span><h2 id="retreats-title">Elige la forma de volver a ti</h2></div>
-              <p>Son propuestas en preparación: contenidos y precios pueden cambiar antes de abrir. No necesitarás experiencia previa, solo ganas de escucharte.</p>
+              <div><span className="section-kicker">Ideas de retiro</span><h2 id="retreats-title">Así nos gustaría que fueran</h2></div>
+              <p>Son ideas sin fecha ni precio, que pueden cambiar o no llegar a hacerse. Si salen adelante, el alojamiento y cada actividad se contratarían por separado, y las sesiones las darían profesionales con su propio seguro.</p>
             </div>
             <div className="retreat-grid">{retreats.map((retreat, index) => <RetreatCard key={retreat.name} retreat={retreat} index={index} />)}</div>
           </div>
@@ -350,7 +345,7 @@ function App() {
 
         <section>
           <div className="container">
-            <div className="section-head"><div><span className="section-kicker">Beneficios</span><h2>Lo que el cuerpo recuerda</h2></div><p>El objetivo no es escapar de tu vida, sino regresar a ella con más claridad, energía y recursos internos.</p></div>
+            <div className="section-head"><div><span className="section-kicker">Lo que buscamos</span><h2>Parar un rato</h2></div><p>No prometemos resultados: solo un lugar tranquilo para parar y volver a tu vida con calma.</p></div>
             <div className="benefits-grid">{benefits.map(([icon, title, text]) => <article className="benefit" key={title}><div className="icon">{icon}</div><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
           </div>
         </section>
@@ -372,18 +367,18 @@ function App() {
         <section id="reservar">
           <div className="container booking">
             <div className="booking-copy">
-              <div><span className="section-kicker">Lista de espera</span><h2>Sé de los primeros en saber las fechas.</h2><p>Cuéntanos qué retiro te llama y cuántas plazas te interesan. Te avisaremos cuando abramos, sin compromiso.</p></div>
+              <div><span className="section-kicker">Lista de interés</span><h2>¿Te interesaría un retiro así?</h2><p>Cuéntanos qué idea te llama. Te avisaremos si el proyecto sale adelante, sin compromiso.</p></div>
               <small>Te respondemos personalmente · También por WhatsApp.</small>
             </div>
-            <form aria-label="Lista de espera de retiros" onSubmit={onRetreatSubmit}>
+            <form aria-label="Lista de interés de retiros" onSubmit={onRetreatSubmit}>
               <div className="form-grid">
                 <label>Retiro<select name="retiro"><option>Mindfulness y Silencio</option><option>Energía y Equilibrio</option><option>Fin de semana en silencio</option></select></label>
                 <label>Fechas<select name="fechas"><option>Cuando haya fechas</option><option>Primavera</option><option>Verano</option><option>Otoño</option><option>Invierno</option></select></label>
-                <label>Plazas<input name="plazas" type="number" min="1" max="12" defaultValue="1" /></label>
+                <label>Personas<input name="plazas" type="number" min="1" max="12" defaultValue="1" /></label>
                 <label>Nombre<input name="nombre" type="text" required autoComplete="name" /></label>
-                <label className="wide">Necesidades especiales<textarea name="notas" placeholder="Alimentación, movilidad, descanso, salud emocional o cualquier detalle que debamos conocer." /></label>
+                <label className="wide">Comentarios<textarea name="notas" placeholder="Lo que quieras contarnos. No incluyas datos de salud." /></label>
               </div>
-              <button className="submit" type="submit">Apuntarme a la lista de espera</button>
+              <button className="submit" type="submit">Enviar por WhatsApp</button>
               <p style={{fontSize: ".85rem", opacity: .75, marginTop: 10}}>Se abrirá {SITE.whatsapp ? "WhatsApp" : "tu correo"} con la solicitud ya escrita. No guardamos datos en la web.</p>
             </form>
           </div>
@@ -393,12 +388,12 @@ function App() {
           <div className="container">
             <h2>Tu momento de parar comienza aquí.</h2>
             <p>Un retiro sencillo en Higueruela para respirar, descansar y recordar lo que se siente estar presente.</p>
-            <a className="btn btn-primary" href="#reservar">Avísame cuando abra</a>
+            <a className="btn btn-primary" href="#reservar">Avísame si sale adelante</a>
           </div>
         </section>
 
         <footer>
-          <div className="container footer-inner"><span>Retiros en El Quint Pi · Higueruela</span><span>Proyecto en preparación</span></div>
+          <div className="container footer-inner"><span>Retiros en El Quint Pi · Higueruela</span><span>Proyecto no definitivo</span></div>
         </footer>
       </main>
     </>

@@ -8,18 +8,19 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 
 const packages = [
-  { id: "essence", name: "Escapada", nights: 2, price: 420, note: "Estancia en La Casuta para desconectar", tag: "Fin de semana" },
-  { id: "retiro", name: "Tres noches de calma", nights: 3, price: 690, note: "Estancia + una experiencia de calma", tag: "Con experiencia" },
-  { id: "signature", name: "Estancia larga", nights: 5, price: 1180, note: "Cinco noches con experiencias a tu medida", tag: "Sin prisas" }
+  { id: "essence", name: "Escapada de fin de semana", nights: 2, note: "Unos días de descanso en La Casuta", tag: "Corta" },
+  { id: "retiro", name: "Unos días de calma", nights: 3, note: "Descanso entre pinos, sin prisas", tag: "Media" },
+  { id: "signature", name: "Estancia larga", nights: 5, note: "Cinco noches o más", tag: "Larga" }
 ];
 
 const extras = [
-  { id: "truffle", name: "Trufiturismo", price: 110, detail: "Salida trufera con perros (dic–mar)", href: "/trufiturismo/" },
-  { id: "excursions", name: "Excursiones", price: 85, detail: "Rutas naturales y pueblos cercanos", href: "/excursiones/" },
-  { id: "retreats", name: "Retiros espirituales", price: 140, detail: "Sesión guiada de calma y presencia", href: "/retiros/" },
-  { id: "tasting", name: "Comida con trufa", price: 92, detail: "Menú de temporada con producto local" },
-  { id: "late", name: "Salida tardía", price: 45, detail: "Salida hasta las 16:00" }
+  { id: "truffle", name: "Trufiturismo", detail: "Conocer la trufera y el perro trufero", href: "/trufiturismo/" },
+  { id: "retreats", name: "Retiros de silencio", detail: "Meditación y calma entre pinos", href: "/retiros/" },
+  { id: "excursions", name: "Conocer la zona", detail: "Ideas de rutas y pueblos cercanos", href: "/excursiones/" },
+  { id: "products", name: "Productos de la tierra", detail: "Almendra y, en unos años, trufa", href: "/productos/" }
 ];
+
+const SEASONS = ["Cualquier época", "Primavera", "Verano", "Otoño", "Invierno"];
 
 const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const fmt = (d) => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
@@ -37,6 +38,7 @@ function App() {
   const [month, setMonth] = React.useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const [arrival, setArrival] = React.useState(null);
   const [packId, setPackId] = React.useState("retiro");
+  const [season, setSeason] = React.useState(SEASONS[0]);
   const [people, setPeople] = React.useState(2);
   const [chosen, setChosen] = React.useState([]);
   const [note, setNote] = React.useState("");
@@ -51,7 +53,7 @@ function App() {
   const pack = packages.find((p) => p.id === packId);
   const departure = arrival ? addDays(arrival, pack.nights) : null;
   const selectedExtras = extras.filter((e) => chosen.includes(e.id));
-  const total = pack.price + selectedExtras.reduce((s, e) => s + e.price, 0);
+  
 
   const first = (month.getDay() + 6) % 7; // lunes = 0
   const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
@@ -67,13 +69,12 @@ function App() {
   const toggle = (id) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
 
   const summary = () => [
-    `Hola, soy ${name || "(sin nombre)"} y quiero apuntarme a la lista de espera de El Quint Pi. Esta sería mi estancia ideal:`,
-    `• Pack: ${pack.name} (${pack.nights} noches)`,
-    `• Fechas: ${arrival ? `${fmt(arrival)} → ${fmt(departure)} ${departure.getFullYear()}` : "por concretar"}`,
+    `Hola, soy ${name || "(sin nombre)"} y me gustaría que me avisarais si el proyecto de El Quint Pi sale adelante. Me interesaría:`,
+    `• Estancia: ${pack.name}`,
+    `• Época: ${season}`,
     `• Personas: ${people}`,
-    selectedExtras.length ? `• Extras: ${selectedExtras.map((e) => e.name).join(", ")}` : null,
-    `• Total previsto: ${total} €`,
-    note ? `• Notas: ${note}` : null
+    selectedExtras.length ? `• También me interesa: ${selectedExtras.map((e) => e.name).join(", ")}` : null,
+    note ? `• Comentarios: ${note}` : null
   ].filter(Boolean).join("\n");
 
   return (
@@ -85,90 +86,73 @@ function App() {
           <span>El Quint Pi</span>
         </a>
         <nav className="nav-links" aria-label="Secciones">
-          <a href="#calendario">Fechas</a>
-          <a href="#packs">Packs</a>
-          <a href="#resumen">Lista de espera</a>
+          <a href="#calendario">Época</a>
+          <a href="#packs">Estancia</a>
+          <a href="#resumen">Enviar</a>
         </nav>
         <button className="whatsapp-mini" type="button" onClick={() => sendRequest("Hola, tengo una consulta sobre El Quint Pi.")}>{SITE.whatsapp ? "WhatsApp" : "Contacto"}</button>
       </header>
       <main id="inicio">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">Lista de espera · El Quint Pi, Higueruela</p>
-            <h1 id="hero-title">Diseña tu estancia en el pinar.</h1>
-            <p className="hero-text">El Quint Pi todavía no está abierto: es un proyecto que pondremos en marcha a medio plazo. Prepara aquí tu estancia ideal y envíanosla: te apuntamos a la lista de espera y te avisamos en cuanto abramos, sin compromiso.</p>
+            <p className="eyebrow">Lista de interés · El Quint Pi, Higueruela</p>
+            <h1 id="hero-title">¿Te gustaría venir algún día?</h1>
+            <p className="hero-text">El Quint Pi es un proyecto no definitivo, a medio o largo plazo. La Casuta no tiene licencia turística y no se alquila: aquí no se reserva nada. Si quieres, cuéntanos qué te interesaría y te avisaremos si el proyecto sale adelante.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#checkout">Preparar mi estancia</a>
-              <button className="button ghost" type="button" onClick={() => sendRequest("Hola, me gustaría que me avisarais cuando abra El Quint Pi.")}>Solo avísame cuando abra</button>
+              <a className="button primary" href="#checkout">Contarnos qué me interesa</a>
+              <button className="button ghost" type="button" onClick={() => sendRequest("Hola, me gustaría que me avisarais si el proyecto de El Quint Pi sale adelante.")}>Solo avísame</button>
             </div>
             <div className="trust-row" aria-label="Cómo funciona">
-              <span>Sin pago ni compromiso</span>
+              <span>Sin reservas ni pagos</span>
+              <span>Sin compromiso</span>
               <span>Trato directo con la familia</span>
-              <span>Admitiremos mascotas</span>
             </div>
           </div>
-          <aside className="availability-card" aria-label="Cómo funciona la reserva">
-            <img src="/assets/img/casuta-exterior-800.webp" alt="La Casuta, el alojamiento de El Quint Pi" width="800" height="600" style={{ width: "100%", height: 180, objectFit: "cover", borderRadius: 20, marginBottom: 16, display: "block" }} />
+          <aside className="availability-card" aria-label="Cómo funciona la lista de interés">
+            <img src="/assets/img/casuta-exterior-800.webp" alt="La Casuta, cabaña centenaria de El Quint Pi" width="800" height="600" style={{ width: "100%", height: 180, objectFit: "cover", borderRadius: 20, marginBottom: 16, display: "block" }} />
             <h2>Cómo funciona</h2>
-            <p>1. Prepara aquí tu estancia ideal. 2. Nos llega por WhatsApp. 3. Te apuntamos y te avisamos con fechas y precio final cuando abramos.</p>
+            <p>1. Nos cuentas qué te interesaría. 2. Nos llega por WhatsApp. 3. Te avisamos si el proyecto sale adelante. Nada más.</p>
             <div className="mini-metrics">
-              <div><strong>{packages[0].price} €</strong><span>previsto / estancia</span></div>
+              <div><strong>1,5 ha</strong><span>de finca</span></div>
               <div><strong>2 km</strong><span>de Higueruela</span></div>
               <div><strong>100+</strong><span>años de historia</span></div>
             </div>
           </aside>
         </section>
-        <section className="booking-grid" id="checkout" aria-label="Lista de espera">
+        <section className="booking-grid" id="checkout" aria-label="Lista de interés">
           <div className="flow-panel">
-            <ol className="stepper" aria-label="Progreso de reserva">
-              <li className={arrival ? "done" : "active"}>Fechas</li>
-              <li className={arrival ? "active" : ""}>Pack</li>
-              <li>Extras</li>
+            <ol className="stepper" aria-label="Pasos">
+              <li className="active">Época</li>
+              <li>Estancia</li>
+              <li>Intereses</li>
               <li>Enviar</li>
             </ol>
             <section className="calendar-section" id="calendario" aria-labelledby="calendar-title">
               <div className="section-heading">
                 <div>
                   <p className="kicker">Paso 1</p>
-                  <h2 id="calendar-title">Elige el día de llegada</h2>
-                </div>
-                <div className="month-switch" role="group" aria-label="Cambiar mes">
-                  <button type="button" aria-label="Mes anterior" disabled={!canPrev} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>‹</button>
-                  <span>{MONTHS[month.getMonth()]} {month.getFullYear()}</span>
-                  <button type="button" aria-label="Mes siguiente" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>›</button>
+                  <h2 id="calendar-title">¿En qué época vendrías?</h2>
                 </div>
               </div>
               <div className="date-fields">
-                <label>Entrada<input value={arrival ? fmt(arrival) : "—"} readOnly /></label>
-                <label>Salida<input value={departure ? fmt(departure) : "—"} readOnly /></label>
-                <label>Personas<select value={people} onChange={(e) => setPeople(Number(e.target.value))}>{[1,2,3,4,5,6].map((n) => <option key={n} value={n}>{n} {n === 1 ? "huésped" : "huéspedes"}</option>)}</select></label>
-              </div>
-              <div className="calendar" role="grid" aria-label={`Calendario ${MONTHS[month.getMonth()]} ${month.getFullYear()}`}>
-                {["L", "M", "X", "J", "V", "S", "D"].map((day) => <span className="weekday" key={day}>{day}</span>)}
-                {cells.map((d, i) => d === null ? <span key={`e${i}`} aria-hidden="true" /> : (
-                  <button type="button" key={d.toISOString()} className={`day ${stateOf(d)}`} disabled={d < today} aria-pressed={sameDay(d, arrival)} aria-label={`${d.getDate()} de ${MONTHS[d.getMonth()]}`} onClick={() => setArrival(d)}>
-                    <strong>{d.getDate()}</strong>
-                    <small>{sameDay(d, arrival) ? "Llegada" : sameDay(d, departure) ? "Salida" : " "}</small>
-                  </button>
-                ))}
+                <label>Época<select value={season} onChange={(e) => setSeason(e.target.value)}>{SEASONS.map((x) => <option key={x}>{x}</option>)}</select></label>
+                <label>Personas<select value={people} onChange={(e) => setPeople(Number(e.target.value))}>{[1,2,3,4,5,6].map((n) => <option key={n} value={n}>{n} {n === 1 ? "persona" : "personas"}</option>)}</select></label>
               </div>
             </section>
             <section id="packs" aria-labelledby="packs-title">
               <div className="section-heading compact">
                 <div>
                   <p className="kicker">Paso 2</p>
-                  <h2 id="packs-title">Elige el pack</h2>
+                  <h2 id="packs-title">¿Qué tipo de estancia?</h2>
                 </div>
-                <span className="soft-badge">Precios previstos · aún no disponible</span>
+                <span className="soft-badge">Sin precios: es solo una idea</span>
               </div>
-              <div className="pack-list" role="radiogroup" aria-label="Packs">
+              <div className="pack-list" role="radiogroup" aria-label="Tipo de estancia">
                 {packages.map((p) => (
                   <button type="button" role="radio" aria-checked={p.id === packId} className={`pack-card ${p.id === packId ? "selected" : ""}`} key={p.id} onClick={() => setPackId(p.id)}>
                     <span className="pack-tag">{p.tag}</span>
                     <strong>{p.name}</strong>
-                    <small>{p.nights} noches</small>
                     <p>{p.note}</p>
-                    <b>{p.price} €</b>
                   </button>
                 ))}
               </div>
@@ -177,7 +161,7 @@ function App() {
               <div className="section-heading compact">
                 <div>
                   <p className="kicker">Paso 3</p>
-                  <h2 id="extras-title">Añade experiencias</h2>
+                  <h2 id="extras-title">¿Qué más te interesaría?</h2>
                 </div>
               </div>
               <div className="extras-grid">
@@ -185,7 +169,6 @@ function App() {
                   <label className="extra-card" key={extra.id}>
                     <input type="checkbox" checked={chosen.includes(extra.id)} onChange={() => toggle(extra.id)} />
                     <span><strong>{extra.name}</strong><small>{extra.detail}{extra.href && <> · <a href={extra.href} onClick={(e) => e.stopPropagation()} style={{ color: "var(--accent)" }}>Ver</a></>}</small></span>
-                    <b>{extra.price} €</b>
                   </label>
                 ))}
               </div>
@@ -193,26 +176,25 @@ function App() {
           </div>
           <aside className="checkout-card" id="resumen" aria-labelledby="summary-title">
             <div className="checkout-head">
-              <p className="kicker">Tu estancia ideal</p>
+              <p className="kicker">Lo que te interesaría</p>
               <h2 id="summary-title">{pack.name}</h2>
-              <span className="confirm-badge">Te avisamos cuando abramos</span>
+              <span className="confirm-badge">Te avisamos si sale adelante</span>
             </div>
             <div className="summary-lines">
-              <div><span>{arrival ? `${fmt(arrival)} – ${fmt(departure)}` : "Fechas por elegir"} · {pack.nights} noches</span><strong>{pack.price} €</strong></div>
-              <div><span>{people} {people === 1 ? "persona" : "personas"}</span><strong>Incluido</strong></div>
-              {selectedExtras.map((extra) => <div key={extra.id}><span>{extra.name}</span><strong>{extra.price} €</strong></div>)}
+              <div><span>Época</span><strong>{season}</strong></div>
+              <div><span>Personas</span><strong>{people}</strong></div>
+              {selectedExtras.map((extra) => <div key={extra.id}><span>{extra.name}</span><strong>Sí</strong></div>)}
             </div>
-            <div className="total-line"><span>Total previsto <small style={{ fontWeight: 500 }}>(orientativo)</small></span><strong>{total} €</strong></div>
             <div className="date-fields" style={{ gridTemplateColumns: "1fr", marginTop: 14 }}>
               <label>Tu nombre<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
-              <label>Notas<input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Mascotas, alergias, hora de llegada…" /></label>
+              <label>Comentarios<input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Lo que quieras contarnos" /></label>
             </div>
-            <p className="payment-note">No es una reserva ni se cobra nada: es una muestra de interés para avisarte cuando abramos.</p>
+            <p className="payment-note">No es una reserva ni una oferta: solo nos dices que te interesa. Si el proyecto no sale adelante, no te escribiremos más.</p>
             <div className="checkout-actions">
-              <button className="button whatsapp full" type="button" onClick={() => sendRequest(summary())}>{SITE.whatsapp ? "Apuntarme por WhatsApp" : "Apuntarme"}</button>
+              <button className="button whatsapp full" type="button" onClick={() => sendRequest(summary())}>{SITE.whatsapp ? "Enviar por WhatsApp" : "Enviar"}</button>
             </div>
             <div className="trust-badges">
-              <span>Sin cargo</span><span>Sin compromiso</span>
+              <span>Sin reservas</span><span>Sin compromiso</span>
             </div>
           </aside>
         </section>
