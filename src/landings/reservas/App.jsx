@@ -160,7 +160,7 @@ function App() {
                   <p className="kicker">Paso 2</p>
                   <h2 id="packs-title">Elige el pack</h2>
                 </div>
-                <span className="soft-badge">Precios orientativos</span>
+                <span className="soft-badge">Precios orientativos (sin servicio aún)</span>
               </div>
               <div className="pack-list" role="radiogroup" aria-label="Packs">
                 {packages.map((p) => (
@@ -203,7 +203,7 @@ function App() {
               <div><span>{people} {people === 1 ? "persona" : "personas"}</span><strong>Incluido</strong></div>
               {selectedExtras.map((extra) => <div key={extra.id}><span>{extra.name}</span><strong>{extra.price} €</strong></div>)}
             </div>
-            <div className="total-line"><span>Total orientativo</span><strong>{total} €</strong></div>
+            <div className="total-line"><span>Total orientativo <small style={{ fontWeight: 500 }}>(sin servicio aún)</small></span><strong>{total} €</strong></div>
             <div className="date-fields" style={{ gridTemplateColumns: "1fr", marginTop: 14 }}>
               <label>Tu nombre<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
               <label>Notas<input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Mascotas, alergias, hora de llegada…" /></label>

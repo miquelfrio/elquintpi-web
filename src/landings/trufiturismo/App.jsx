@@ -223,6 +223,7 @@ function App() {
                     <small>{pack.tone}</small><h3>{pack.name}</h3>
                     <div className="meta"><span>{pack.duration}</span><span>{pack.people}</span></div>
                     <div className="price">{pack.price}</div>
+                    <small style={{ display: "block", marginTop: -6, opacity: .75 }}>(sin servicio aún)</small>
                     <ul>{pack.includes.map((item) => <li key={item}>{item}</li>)}</ul>
                     <Button pack={pack.name}>{pack.featured ? 'Reservar gourmet' : 'Reservar pack'}</Button>
                   </article>

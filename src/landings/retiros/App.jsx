@@ -82,7 +82,7 @@ function RetreatCard({ retreat, index }) {
         <p>{retreat.description}</p>
         <div className="retreat-meta">
           <strong>{retreat.seats}</strong>
-          <strong>{retreat.price}</strong>
+          <strong>{retreat.price} <small style={{ fontWeight: 400, opacity: .75 }}>(sin servicio aún)</small></strong>
         </div>
         <ul>
           {retreat.includes.map((item) => <li key={item}>{item}</li>)}
