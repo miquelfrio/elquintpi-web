@@ -21,7 +21,11 @@ npm run build      # crea dist/
 npm run serve      # vista previa local
 ```
 
-## Publicar en Cloudflare Pages (una sola vez)
+## Publicar en Cloudflare (Workers, una sola vez)
+
+El proyecto está conectado como Worker `elquintpi-web`: *Build command* `npm run build`, *Deploy command* `npx wrangler deploy` (usa `wrangler.jsonc`, que publica `dist/`). Cada cambio en `main` se publica solo.
+
+### Alternativa: Cloudflare Pages
 
 1. Entra en Cloudflare → *Workers & Pages* → *Create* → *Pages* → *Connect to Git*.
 2. Elige este repositorio.

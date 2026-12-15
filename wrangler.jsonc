@@ -1,0 +1,9 @@
+// Configuración de Cloudflare: publica la carpeta dist/ como web estática
+{
+  "name": "elquintpi-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
