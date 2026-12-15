@@ -8,9 +8,9 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 
 const packages = [
-  { id: "essence", name: "Escapada Essence", nights: 2, price: 420, note: "Estancia en La Casuta para desconectar", tag: "Más ágil" },
-  { id: "retiro", name: "Retiro El Quint Pi", nights: 3, price: 690, note: "Estancia + experiencia de calma", tag: "Recomendado" },
-  { id: "signature", name: "Signature Slow", nights: 5, price: 1180, note: "Estancia larga con experiencias a medida", tag: "Premium" }
+  { id: "essence", name: "Escapada", nights: 2, price: 420, note: "Estancia en La Casuta para desconectar", tag: "Fin de semana" },
+  { id: "retiro", name: "Tres noches de calma", nights: 3, price: 690, note: "Estancia + una experiencia de calma", tag: "Con experiencia" },
+  { id: "signature", name: "Estancia larga", nights: 5, price: 1180, note: "Cinco noches con experiencias a tu medida", tag: "Sin prisas" }
 ];
 
 const extras = [
@@ -18,7 +18,6 @@ const extras = [
   { id: "excursions", name: "Excursiones", price: 85, detail: "Rutas naturales y pueblos cercanos", href: "/excursiones/" },
   { id: "retreats", name: "Retiros espirituales", price: 140, detail: "Sesión guiada de calma y presencia", href: "/retiros/" },
   { id: "tasting", name: "Comida con trufa", price: 92, detail: "Menú de temporada con producto local" },
-  { id: "transfer", name: "Recogida", price: 65, detail: "Desde la estación más cercana" },
   { id: "late", name: "Salida tardía", price: 45, detail: "Salida hasta las 16:00" }
 ];
 
@@ -68,12 +67,12 @@ function App() {
   const toggle = (id) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
 
   const summary = () => [
-    `Hola, soy ${name || "(sin nombre)"} y quiero solicitar una reserva en El Quint Pi:`,
+    `Hola, soy ${name || "(sin nombre)"} y quiero apuntarme a la lista de espera de El Quint Pi. Esta sería mi estancia ideal:`,
     `• Pack: ${pack.name} (${pack.nights} noches)`,
     `• Fechas: ${arrival ? `${fmt(arrival)} → ${fmt(departure)} ${departure.getFullYear()}` : "por concretar"}`,
     `• Personas: ${people}`,
     selectedExtras.length ? `• Extras: ${selectedExtras.map((e) => e.name).join(", ")}` : null,
-    `• Total orientativo: ${total} €`,
+    `• Total previsto: ${total} €`,
     note ? `• Notas: ${note}` : null
   ].filter(Boolean).join("\n");
 
@@ -88,38 +87,38 @@ function App() {
         <nav className="nav-links" aria-label="Secciones">
           <a href="#calendario">Fechas</a>
           <a href="#packs">Packs</a>
-          <a href="#resumen">Reserva</a>
+          <a href="#resumen">Lista de espera</a>
         </nav>
         <button className="whatsapp-mini" type="button" onClick={() => sendRequest("Hola, tengo una consulta sobre El Quint Pi.")}>{SITE.whatsapp ? "WhatsApp" : "Contacto"}</button>
       </header>
       <main id="inicio">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">Reservas · El Quint Pi, Higueruela</p>
+            <p className="eyebrow">Lista de espera · El Quint Pi, Higueruela</p>
             <h1 id="hero-title">Diseña tu estancia en el pinar.</h1>
-            <p className="hero-text">Elige fechas, pack y experiencias (trufiturismo, excursiones o retiros). Te enviamos la solicitud y te confirmamos disponibilidad y precio final personalmente.</p>
+            <p className="hero-text">El Quint Pi todavía no está abierto: es un proyecto que pondremos en marcha a medio plazo. Prepara aquí tu estancia ideal y envíanosla: te apuntamos a la lista de espera y te avisamos en cuanto abramos, sin compromiso.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#checkout">Empezar reserva</a>
-              <button className="button ghost" type="button" onClick={() => sendRequest("Hola, quiero consultar disponibilidad en El Quint Pi.")}>Consultar disponibilidad</button>
+              <a className="button primary" href="#checkout">Preparar mi estancia</a>
+              <button className="button ghost" type="button" onClick={() => sendRequest("Hola, me gustaría que me avisarais cuando abra El Quint Pi.")}>Solo avísame cuando abra</button>
             </div>
             <div className="trust-row" aria-label="Cómo funciona">
-              <span>Sin pago en la web</span>
-              <span>Confirmación personal</span>
-              <span>Aceptamos mascotas</span>
+              <span>Sin pago ni compromiso</span>
+              <span>Trato directo con la familia</span>
+              <span>Admitiremos mascotas</span>
             </div>
           </div>
           <aside className="availability-card" aria-label="Cómo funciona la reserva">
             <img src="/assets/img/casuta-exterior-800.webp" alt="La Casuta, el alojamiento de El Quint Pi" width="800" height="600" style={{ width: "100%", height: 180, objectFit: "cover", borderRadius: 20, marginBottom: 16, display: "block" }} />
             <h2>Cómo funciona</h2>
-            <p>1. Prepara tu solicitud aquí. 2. Nos llega con todos los datos. 3. Te respondemos con disponibilidad y presupuesto cerrado.</p>
+            <p>1. Prepara aquí tu estancia ideal. 2. Nos llega por WhatsApp. 3. Te apuntamos y te avisamos con fechas y precio final cuando abramos.</p>
             <div className="mini-metrics">
-              <div><strong>{packages[0].price} €</strong><span>desde / estancia</span></div>
+              <div><strong>{packages[0].price} €</strong><span>previsto / estancia</span></div>
               <div><strong>2 km</strong><span>de Higueruela</span></div>
               <div><strong>100+</strong><span>años de historia</span></div>
             </div>
           </aside>
         </section>
-        <section className="booking-grid" id="checkout" aria-label="Solicitud de reserva">
+        <section className="booking-grid" id="checkout" aria-label="Lista de espera">
           <div className="flow-panel">
             <ol className="stepper" aria-label="Progreso de reserva">
               <li className={arrival ? "done" : "active"}>Fechas</li>
@@ -160,7 +159,7 @@ function App() {
                   <p className="kicker">Paso 2</p>
                   <h2 id="packs-title">Elige el pack</h2>
                 </div>
-                <span className="soft-badge">Precios orientativos (sin servicio aún)</span>
+                <span className="soft-badge">Precios previstos · aún no disponible</span>
               </div>
               <div className="pack-list" role="radiogroup" aria-label="Packs">
                 {packages.map((p) => (
@@ -194,26 +193,26 @@ function App() {
           </div>
           <aside className="checkout-card" id="resumen" aria-labelledby="summary-title">
             <div className="checkout-head">
-              <p className="kicker">Tu solicitud</p>
+              <p className="kicker">Tu estancia ideal</p>
               <h2 id="summary-title">{pack.name}</h2>
-              <span className="confirm-badge">Te confirmamos en menos de 24 h</span>
+              <span className="confirm-badge">Te avisamos cuando abramos</span>
             </div>
             <div className="summary-lines">
               <div><span>{arrival ? `${fmt(arrival)} – ${fmt(departure)}` : "Fechas por elegir"} · {pack.nights} noches</span><strong>{pack.price} €</strong></div>
               <div><span>{people} {people === 1 ? "persona" : "personas"}</span><strong>Incluido</strong></div>
               {selectedExtras.map((extra) => <div key={extra.id}><span>{extra.name}</span><strong>{extra.price} €</strong></div>)}
             </div>
-            <div className="total-line"><span>Total orientativo <small style={{ fontWeight: 500 }}>(sin servicio aún)</small></span><strong>{total} €</strong></div>
+            <div className="total-line"><span>Total previsto <small style={{ fontWeight: 500 }}>(orientativo)</small></span><strong>{total} €</strong></div>
             <div className="date-fields" style={{ gridTemplateColumns: "1fr", marginTop: 14 }}>
               <label>Tu nombre<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
               <label>Notas<input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Mascotas, alergias, hora de llegada…" /></label>
             </div>
-            <p className="payment-note">No se cobra nada en la web. Revisamos disponibilidad y te enviamos el presupuesto final.</p>
+            <p className="payment-note">No es una reserva ni se cobra nada: es una muestra de interés para avisarte cuando abramos.</p>
             <div className="checkout-actions">
-              <button className="button whatsapp full" type="button" onClick={() => sendRequest(summary())}>{SITE.whatsapp ? "Enviar solicitud por WhatsApp" : "Enviar solicitud"}</button>
+              <button className="button whatsapp full" type="button" onClick={() => sendRequest(summary())}>{SITE.whatsapp ? "Apuntarme por WhatsApp" : "Apuntarme"}</button>
             </div>
             <div className="trust-badges">
-              <span>Sin cargo inmediato</span><span>Trato directo con la familia</span>
+              <span>Sin cargo</span><span>Sin compromiso</span>
             </div>
           </aside>
         </section>

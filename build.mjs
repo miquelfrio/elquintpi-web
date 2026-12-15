@@ -20,6 +20,9 @@ const NAV = [
   ["productos", "/productos/", "Productos"], ["nosotros", "/nosotros/", "Nosotros"], ["contacto", "/contacto/", "Contacto"],
 ];
 
+const AVISAME = "Hola, me gustaría que me avisarais cuando abra El Quint Pi.";
+const waLink = (text) => config.whatsapp ? `https://wa.me/${config.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}` : config.email ? `mailto:${config.email}?subject=${encodeURIComponent("Avísame cuando abra El Quint Pi")}` : "/contacto/";
+
 const header = (active) => `
 <a class="skip" href="#main">Saltar al contenido</a>
 <div class="qp-header" role="banner"><div class="qp-wrap">
@@ -27,20 +30,25 @@ const header = (active) => `
   <button class="qp-menu" aria-expanded="false" aria-controls="qp-nav" onclick="var n=document.getElementById('qp-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menú</button>
   <div class="qp-nav" id="qp-nav" role="navigation" aria-label="Principal">
     ${NAV.map(([k, h, t]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
-    <a class="qp-cta" href="/reservas/"${active === "reservas" ? ' aria-current="page"' : ""}>Reservar</a>
+    <a class="qp-cta" href="/reservas/"${active === "reservas" ? ' aria-current="page"' : ""}>Avísame</a>
   </div>
-</div></div>`;
+</div></div>
+<div class="qp-aviso" role="note"><div class="qp-wrap"><span><b>Proyecto en preparación.</b> El alojamiento y las experiencias de El Quint Pi todavía no están en servicio: abriremos a medio plazo.</span><a href="${waLink(AVISAME)}" target="_blank" rel="noopener">Avísame cuando abra</a></div></div>`;
+
+const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>`;
+const floatingWa = () => config.whatsapp ? `<a class="qp-wa" href="${waLink("Hola, tengo una pregunta sobre El Quint Pi.")}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${waIcon}<span>¿Hablamos?</span></a>` : "";
 
 const footer = () => `
 <div class="qp-footer" role="contentinfo"><div class="qp-wrap">
   <div class="qp-cols">
-    <div><h4>El Quint Pi</h4><p>Villa ecosostenible entre pinos centenarios.<br>${esc(config.direccion)}.</p>
+    <div><h4>El Quint Pi</h4><p>Cabaña centenaria entre pinos.<br>${esc(config.direccion)}.</p>
       <p>${[config.whatsapp && `<a href="https://wa.me/${config.whatsapp.replace(/\D/g, "")}" rel="noopener">WhatsApp</a>`, config.email && `<a href="mailto:${esc(config.email)}">${esc(config.email)}</a>`, config.instagram && `<a href="${esc(config.instagram)}" rel="noopener">Instagram</a>`, config.facebook && `<a href="${esc(config.facebook)}" rel="noopener">Facebook</a>`].filter(Boolean).join(" · ") || `<a href="/contacto/">Contacto</a>`}</p></div>
     <div><h4>Experiencias</h4><ul><li><a href="/alojamiento/">La Casuta</a></li><li><a href="/retiros/">Retiros</a></li><li><a href="/trufiturismo/">Trufiturismo</a></li><li><a href="/excursiones/">Excursiones</a></li></ul></div>
     <div><h4>Más</h4><ul><li><a href="/productos/">Productos ecológicos</a></li><li><a href="/nosotros/">Nuestra historia</a></li><li><a href="/reservas/">Reservas</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
   </div>
-  <div class="qp-bottom"><span>© ${new Date().getFullYear()} El Quint Pi · Higueruela</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
-</div></div>`;
+  <div class="qp-bottom"><span>© ${new Date().getFullYear()} El Quint Pi · Higueruela${config.titular ? ` · ${esc(config.titular)}` : ""}${config.registro ? ` · Registro turístico ${esc(config.registro)}` : ""}</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
+</div></div>
+${floatingWa()}`;
 
 const head = ({ title, description, path: p, noindex }, css = "/assets/site.css") => `<!doctype html>
 <html lang="es">
@@ -67,13 +75,16 @@ const write = (p, html) => { const f = outFile(p); fs.mkdirSync(path.dirname(f),
 // 1) Páginas estáticas
 const ld = {
   "@context": "https://schema.org", "@type": "LodgingBusiness", name: "El Quint Pi", url: config.siteUrl,
+  description: "Cabaña centenaria entre pinos a 2 km de Higueruela (Albacete), con balsa centenaria, chimenea y trufa negra. Proyecto de alojamiento rural en preparación.",
   image: `${config.siteUrl}/assets/img/og-elquintpi.jpg`, petsAllowed: true,
+  amenityFeature: ["Chimenea", "Barbacoa y paellero de leña", "Cocina con nevera", "Energía solar", "Admite mascotas"].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
   address: { "@type": "PostalAddress", addressLocality: "Higueruela", addressRegion: "Albacete", addressCountry: "ES" },
   ...(config.telefono ? { telephone: config.telefono } : {}), ...(config.email ? { email: config.email } : {}),
+  ...([config.instagram, config.facebook].filter(Boolean).length ? { sameAs: [config.instagram, config.facebook].filter(Boolean) } : {}),
 };
 for (const pg of pages(config)) {
   write(pg.path, `${head(pg)}
-${pg.path === "/" ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
+${["/", "/alojamiento/"].includes(pg.path) ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </head>
 <body>${header(pg.nav)}
 <main id="main">${pg.body}</main>${footer()}
@@ -142,6 +153,6 @@ fs.writeFileSync(path.join(DIST, "_headers"), `/assets/*\n  Cache-Control: publi
 
 // 4) SEO
 const urls = [...pages(config).filter((p) => !p.noindex).map((p) => p.path), ...landings.map((l) => l.path)];
-fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${config.siteUrl}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${config.siteUrl}${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
 console.log("Web generada en dist/ ·", urls.length, "páginas indexables");

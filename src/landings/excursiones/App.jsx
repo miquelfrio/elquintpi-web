@@ -1,5 +1,5 @@
 import React from "react";
-import { sendRequest, goReserve, SITE } from "../../shared/contact.js";
+import { sendRequest, SITE } from "../../shared/contact.js";
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "accentColor": "#B95827",
   "mapEnergy": 1,
@@ -13,20 +13,20 @@ const excursions = [
   { title: "Ruta de los molinos", dist: "8 km", duration: "3 h", difficulty: "Media", cat: "senderismo", tags:["miradores","cultura"], desc: "Un itinerario rural entre arquitectura tradicional, viento y vistas abiertas al altiplano.", tone:"ochre", pin:[38,38] },
   { title: "Caminatas entre almendros", dist: "3 km", duration: "90 min", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Especialmente luminosa en floración: paseo fotográfico, picnic y degustación local opcional.", tone:"rose", pin:[51,52] },
   { title: "Miradores rurales", dist: "5–12 km", duration: "2,5 h", difficulty: "Fácil", cat: "miradores", tags:["naturaleza","fotografía"], desc: "Paradas escogidas para atardeceres, cielos limpios y panorámicas de la comarca.", tone:"sky", pin:[55,33] },
-  { title: "Rutas BTT por pistas", dist: "10–24 km", duration: "4 h", difficulty: "Media", cat: "aventura", tags:["senderismo","naturaleza"], desc: "Circuitos guiados en bicicleta por caminos anchos, ramblas secas y tramos de monte.", tone:"terra", pin:[41,57] },
-  { title: "Observación de estrellas", dist: "7 km", duration: "2 h", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Noche de cielos oscuros con guía, manta, telescopio y chocolate caliente de temporada.", tone:"night", pin:[61,43] },
+  { title: "Rutas BTT por pistas", dist: "10–24 km", duration: "4 h", difficulty: "Media", cat: "aventura", tags:["senderismo","naturaleza"], desc: "Circuitos en bicicleta por caminos anchos, ramblas secas y tramos de monte. Trae tu bici.", tone:"terra", pin:[41,57] },
+  { title: "Observación de estrellas", dist: "7 km", duration: "2 h", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Cielos oscuros lejos de la ciudad: una manta, unos prismáticos y, en invierno, chocolate caliente.", tone:"night", pin:[61,43] },
   { title: "Rutas al amanecer", dist: "4 km", duration: "2 h", difficulty: "Fácil", cat: "naturaleza", tags:["miradores","senderismo"], desc: "Salida temprana con café de termo, aves esteparias y primera luz sobre los campos.", tone:"sun", pin:[49,30] },
   { title: "Chinchilla de Montearagón", dist: "29 km", duration: "½ día", difficulty: "Fácil", cat: "pueblos", tags:["cultura","familias"], desc: "Casco histórico, cuevas, calles empedradas y una de las siluetas medievales más fotogénicas.", tone:"stone", pin:[72,66] },
   { title: "Almansa monumental", dist: "30 km", duration: "½ día", difficulty: "Fácil", cat: "cultura", tags:["pueblos","gastronomía"], desc: "Castillo, bodegas, plazas históricas y una escapada perfecta para comer cocina manchega.", tone:"wine", pin:[24,72] },
   { title: "Bonete y sus llanuras", dist: "15 km", duration: "3 h", difficulty: "Fácil", cat: "pueblos", tags:["naturaleza","relax"], desc: "Paseo tranquilo por patrimonio rural, campos abiertos y pequeñas paradas gastronómicas.", tone:"wheat", pin:[29,45] },
   { title: "Montealegre del Castillo", dist: "22 km", duration: "½ día", difficulty: "Fácil", cat: "pueblos", tags:["cultura","miradores"], desc: "Historia, altura y vistas en un pueblo ideal para combinar patrimonio y almuerzo local.", tone:"clay", pin:[33,25] },
   { title: "Hoya Gonzalo", dist: "18 km", duration: "2 h", difficulty: "Fácil", cat: "pueblos", tags:["familias","gastronomía"], desc: "Una visita cercana para descubrir vida rural, panadería local y paisajes de transición.", tone:"mint", pin:[64,59] },
-  { title: "Alpera entre viñedos", dist: "27 km", duration: "½ día", difficulty: "Fácil", cat: "gastronomía", tags:["pueblos","cultura"], desc: "Bodegas, arte rupestre en el entorno y catas pensadas para pequeños grupos.", tone:"grape", pin:[18,49] },
-  { title: "Bodegas locales y catas", dist: "12–30 km", duration: "2,5 h", difficulty: "Fácil", cat: "gastronomía", tags:["relax","cultura"], desc: "Visita a viñedos, sala de barricas y degustación de vinos con productos manchegos.", tone:"wine", pin:[22,58] },
+  { title: "Alpera entre viñedos", dist: "27 km", duration: "½ día", difficulty: "Fácil", cat: "gastronomía", tags:["pueblos","cultura"], desc: "Bodegas y arte rupestre en el entorno. Consulta horarios de visita antes de ir.", tone:"grape", pin:[18,49] },
+  { title: "Bodegas locales y catas", dist: "12–30 km", duration: "2,5 h", difficulty: "Fácil", cat: "gastronomía", tags:["relax","cultura"], desc: "Bodegas de la zona con visitas y catas. Reserva directamente con cada bodega.", tone:"wine", pin:[22,58] },
   { title: "Sabores manchegos", dist: "0–20 km", duration: "3 h", difficulty: "Fácil", cat: "gastronomía", tags:["familias","relax"], desc: "Restaurantes tradicionales, quesos, aceite, migas y experiencias gastronómicas rurales.", tone:"honey", pin:[53,68] },
   { title: "Castillos e iglesias históricas", dist: "18–30 km", duration: "½ día", difficulty: "Fácil", cat: "cultura", tags:["pueblos","familias"], desc: "Ruta cultural por fortalezas, templos, museos rurales y relatos de tradición manchega.", tone:"ink", pin:[69,39] },
   { title: "Ferias y tradiciones manchegas", dist: "Variable", duration: "1 día", difficulty: "Fácil", cat: "cultura", tags:["familias","gastronomía"], desc: "Agenda de mercados, fiestas locales y celebraciones para vivir el territorio como un vecino.", tone:"red", pin:[57,76] },
-  { title: "Aventura 4x4 y fotografía", dist: "10–28 km", duration: "4 h", difficulty: "Media", cat: "aventura", tags:["naturaleza","miradores"], desc: "Pistas rurales, paradas de fotografía de naturaleza y rutas adaptadas a grupos familiares.", tone:"charcoal", pin:[79,48] }
+  { title: "Aventura 4x4 y fotografía", dist: "10–28 km", duration: "4 h", difficulty: "Media", cat: "aventura", tags:["naturaleza","miradores"], desc: "Pistas rurales y paradas de fotografía de naturaleza. Consulta el estado de los caminos antes de salir.", tone:"charcoal", pin:[79,48] }
 ];
 
 const seasons = {
@@ -40,7 +40,7 @@ const blogs = [
   ["Qué ver cerca de Higueruela", "Itinerario de 48 horas con pueblos, miradores y mesa manchega."],
   ["Mejores rutas para caminar", "Senderos fáciles, BTT y opciones para viajar con niños."],
   ["Escapadas rurales auténticas", "Planes tranquilos para desconectar sin alejarte más de 30 km."],
-  ["Turismo rural en Albacete", "Guía práctica de temporadas, reservas y experiencias locales."]
+  ["Turismo rural en Albacete", "Guía práctica de temporadas y experiencias locales."]
 ];
 
 function App() {
@@ -52,7 +52,7 @@ function App() {
   const visible = excursions.filter((item) => active === "todas" || item.cat === active || item.tags.includes(active) || (active === "actividades familiares" && item.tags.includes("familias")));
 
   const reserve = (name) => {
-    goReserve({ extra: "excursions", nota: name });
+    sendRequest(`Hola, me gustaría información sobre "${name}" cerca de Higueruela.`);
     return;
     window.clearTimeout(window.__higueruelaToast);
     window.__higueruelaToast = window.setTimeout(() => setToast(""), 2600);
@@ -67,21 +67,21 @@ function App() {
           <div className="navlinks">
             <a href="#excursiones">Excursiones</a><a href="#mapa">Mapa</a><a href="#temporadas">Temporadas</a><a href="#guias">Guías</a>
           </div>
-          <button className="smallCta" onClick={() => document.getElementById('cta').scrollIntoView({behavior:'smooth'})}>Reservar</button>
+          <button className="smallCta" onClick={() => document.getElementById('cta').scrollIntoView({behavior:'smooth'})}>Pregúntanos</button>
         </nav>
 
         <section className="heroGrid">
           <div className="heroCopy">
-            <p className="eyebrow">Radio de 30 km · Naturaleza, pueblos y mesa manchega</p>
+            <p className="eyebrow">Guía de la zona · Naturaleza, pueblos y mesa manchega</p>
             <h1>Descubre Higueruela y sus alrededores</h1>
-            <p className="subtitle">Experiencias auténticas entre naturaleza, gastronomía y cultura rural.</p>
+            <p className="subtitle">Nuestra guía de rutas, pueblos, miradores y bodegas para cuando vengas. Son ideas para ir por tu cuenta: no organizamos estas excursiones.</p>
             <div className="heroActions">
-              <button className="primary" onClick={() => document.getElementById('excursiones').scrollIntoView({behavior:'smooth'})}>Ver actividades</button>
+              <button className="primary" onClick={() => document.getElementById('excursiones').scrollIntoView({behavior:'smooth'})}>Ver ideas</button>
               <button className="secondary" onClick={() => document.getElementById('mapa').scrollIntoView({behavior:'smooth'})}>Explorar mapa</button>
             </div>
             <dl className="quickStats" aria-label="Resumen turístico">
-              <div><dt>18</dt><dd>experiencias</dd></div>
-              <div><dt>30 km</dt><dd>radio máximo</dd></div>
+              <div><dt>{excursions.length}</dt><dd>ideas de escapada</dd></div>
+              <div><dt>≈30 km</dt><dd>a la redonda</dd></div>
               <div><dt>4</dt><dd>temporadas</dd></div>
             </dl>
           </div>
@@ -99,8 +99,8 @@ function App() {
 
       <section className="cardsSection" id="excursiones" aria-labelledby="cards-title">
         <div className="sectionHead">
-          <div><p className="eyebrow dark">Reserva por plan</p><h2 id="cards-title">Excursiones disponibles cerca de Higueruela</h2></div>
-          <p>{visible.length} planes encontrados. Cada propuesta puede ajustarse a parejas, familias o grupos pequeños.</p>
+          <div><p className="eyebrow dark">Ideas por tu cuenta</p><h2 id="cards-title">Qué ver y hacer cerca de Higueruela</h2></div>
+          <p>{visible.length} ideas. Distancias y duraciones aproximadas desde El Quint Pi: compruébalas antes de salir.</p>
         </div>
         <div className="cards">
           {visible.map((item, index) => <ExcursionCard key={item.title} item={item} index={index} onInfo={() => setSelected(item)} onReserve={reserve} />)}
@@ -109,11 +109,11 @@ function App() {
 
       <section className="mapSection" id="mapa" aria-labelledby="map-title">
         <div className="mapText">
-          <p className="eyebrow dark">Mapa visual interactivo</p>
-          <h2 id="map-title">Pins animados para planificar por proximidad</h2>
-          <p>Selecciona un pin para ver el plan destacado. El círculo marca la zona de escapadas de 30 km alrededor de Higueruela.</p>
+          <p className="eyebrow dark">Mapa orientativo</p>
+          <h2 id="map-title">Planifica por cercanía</h2>
+          <p>Selecciona un punto para ver la idea. El mapa es un esquema orientativo, no a escala.</p>
           <article className="selectedCard">
-            <span>{selected.cat}</span><h3>{selected.title}</h3><p>{selected.desc}</p><button onClick={() => reserve(selected.title)}>Reservar esta experiencia</button>
+            <span>{selected.cat}</span><h3>{selected.title}</h3><p>{selected.desc}</p><button onClick={() => reserve(selected.title)}>Preguntar por WhatsApp</button>
           </article>
         </div>
         <MapPanel excursions={excursions} selected={selected} setSelected={setSelected} compact />
@@ -130,15 +130,15 @@ function App() {
       </section>
 
       <section className="blog" id="guias" aria-labelledby="blog-title">
-        <div className="sectionHead"><div><p className="eyebrow dark">Blog / Guías SEO</p><h2 id="blog-title">Inspira la escapada antes de reservar</h2></div></div>
+        <div className="sectionHead"><div><p className="eyebrow dark">Guías</p><h2 id="blog-title">Guías que estamos escribiendo</h2></div></div>
         <div className="blogGrid">
-          {blogs.map(([title, desc]) => <article key={title}><p>Guía local</p><h3>{title}</h3><span>{desc}</span><button onClick={() => sendRequest(`Hola, me gustaría más información sobre: ${title}`)}>Pedir información</button></article>)}
+          {blogs.map(([title, desc]) => <article key={title}><p>Guía local · próximamente</p><h3>{title}</h3><span>{desc}</span></article>)}
         </div>
       </section>
 
       <section className="finalCta" id="cta">
-        <div><p className="eyebrow">Diseña tu ruta</p><h2>Convierte tu estancia en una experiencia inolvidable.</h2><p>Cuéntanos fechas, ritmo de viaje y gustos: te proponemos una escapada a medida alrededor de Higueruela.</p></div>
-        <button className="primary light" onClick={() => reserve("Planificar escapada")}>Planificar escapada</button>
+        <div><p className="eyebrow">¿Dudas sobre la zona?</p><h2>Te contamos lo que conocemos de toda la vida.</h2><p>Somos de aquí: pregúntanos por rutas, pueblos o dónde comer y te respondemos personalmente.</p></div>
+        <button className="primary light" onClick={() => reserve("una escapada por la zona")}>Pregúntanos por WhatsApp</button>
       </section>
 
       <footer><p>Excursiones y actividades cerca de Higueruela</p><a href="#inicio">Volver arriba</a></footer>
@@ -165,7 +165,7 @@ function ExcursionCard({ item, index, onInfo, onReserve }) {
     <div className="cardBody">
       <div className="meta"><span>{item.dist}</span><span>{item.duration}</span><span>{item.difficulty}</span></div>
       <h3>{item.title}</h3><p>{item.desc}</p>
-      <div className="actions"><button className="ghost" onClick={onInfo}>Más información</button><button onClick={() => onReserve(item.title)}>Reservar</button></div>
+      <div className="actions"><button className="ghost" onClick={onInfo}>Más información</button><button onClick={() => onReserve(item.title)}>Preguntar</button></div>
     </div>
   </article>;
 }
