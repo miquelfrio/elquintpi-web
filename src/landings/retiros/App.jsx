@@ -87,7 +87,7 @@ function RetreatCard({ retreat, index }) {
         <ul>
           {retreat.includes.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <button type="button">Reservar este retiro</button>
+        <button type="button" onClick={() => goReserve({ extra: "retreats", nota: retreat.name })}>Reservar este retiro</button>
       </div>
     </article>
   );

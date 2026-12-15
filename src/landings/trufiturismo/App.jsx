@@ -186,9 +186,9 @@ function App() {
                 <Button variant="ghost">Ver packs</Button>
               </div>
             </div>
-            <aside className="video-card" aria-label="Vídeo resumen de la experiencia">
+            <aside className="video-card" aria-label="Nuestros perros truferos">
               <div className="video-thumb"><span className="play" aria-hidden="true">▶</span></div>
-              <p>Microvídeo: amanecer en la finca, perros marcando la tierra y laminado de trufa negra sobre cocina de temporada.</p>
+              <p>Nuestros perros truferos marcan la tierra; tú descubres la trufa. Después, a la mesa.</p>
             </aside>
           </div>
         </header>
@@ -235,7 +235,7 @@ function App() {
             <div className="wrap">
               <div className="section-head reveal">
                 <div><p className="kicker">Galería</p><h2>Texturas de una escapada auténtica.</h2></div>
-                <p className="lead">Una composición visual tipo masonry inspirada en trufas, perros, cocina de temporada y la naturaleza sobria de Higueruela.</p>
+                <p className="lead">Trufas, perros, fuego y pinares: así se vive una jornada trufera en El Quint Pi.</p>
               </div>
               <div className="gallery-grid">{gallery.map((item) => <div className={`photo ${item.className}`} key={item.label} role="img" aria-label={item.label}><span>{item.label}</span></div>)}</div>
             </div>

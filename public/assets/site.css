@@ -1,4 +1,4 @@
-@import url("/assets/footer.css");
+@import url("/assets/chrome.css");
 :root{--cream:#F4EDE2;--paper:#FFF9F0;--ink:#211A16;--muted:#6f6358;--line:#D8CABC;--accent:#8F4A2F;--olive:#5D6A48;--gold:#C89A54;--wa:#1F7A55;--r:24px;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 var(--sans)}
@@ -7,18 +7,6 @@ a{color:var(--accent)}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0 0 .5em}
 h1{font-size:clamp(2.4rem,6vw,4.6rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem)}h3{font-size:1.4rem}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
-/* Cabecera */
-.qp-header{position:sticky;top:0;z-index:50;background:rgba(244,237,226,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.qp-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.qp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.3rem;font-weight:700}
-.qp-brand img{width:42px;height:42px;border-radius:50%}
-.qp-nav{display:flex;gap:4px;flex-wrap:wrap}
-.qp-nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:999px}
-.qp-nav a:hover,.qp-nav a[aria-current=page]{background:var(--paper);color:var(--accent)}
-.qp-nav a.cta{background:var(--ink);color:var(--paper)}
-.qp-menu{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700}
-@media(max-width:920px){.qp-menu{display:block}.qp-nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:12px 20px 20px;border-bottom:1px solid var(--line)}.qp-nav.open{display:flex}}
 /* Bloques */
 .hero{position:relative;min-height:78vh;display:grid;align-items:end;color:#fff;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

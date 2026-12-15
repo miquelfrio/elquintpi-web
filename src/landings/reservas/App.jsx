@@ -14,9 +14,9 @@ const packages = [
 ];
 
 const extras = [
-  { id: "truffle", name: "Trufiturismo", price: 110, detail: "Salida trufera con perros (dic–mar)" },
-  { id: "excursions", name: "Excursiones", price: 85, detail: "Rutas naturales y pueblos cercanos" },
-  { id: "retreats", name: "Retiros espirituales", price: 140, detail: "Sesión guiada de calma y presencia" },
+  { id: "truffle", name: "Trufiturismo", price: 110, detail: "Salida trufera con perros (dic–mar)", href: "/trufiturismo/" },
+  { id: "excursions", name: "Excursiones", price: 85, detail: "Rutas naturales y pueblos cercanos", href: "/excursiones/" },
+  { id: "retreats", name: "Retiros espirituales", price: 140, detail: "Sesión guiada de calma y presencia", href: "/retiros/" },
   { id: "tasting", name: "Comida con trufa", price: 92, detail: "Menú de temporada con producto local" },
   { id: "transfer", name: "Recogida", price: 65, detail: "Desde la estación más cercana" },
   { id: "late", name: "Salida tardía", price: 45, detail: "Salida hasta las 16:00" }
@@ -109,6 +109,7 @@ function App() {
             </div>
           </div>
           <aside className="availability-card" aria-label="Cómo funciona la reserva">
+            <img src="/assets/img/casuta-exterior-800.webp" alt="La Casuta, el alojamiento de El Quint Pi" width="800" height="600" style={{ width: "100%", height: 180, objectFit: "cover", borderRadius: 20, marginBottom: 16, display: "block" }} />
             <h2>Cómo funciona</h2>
             <p>1. Prepara tu solicitud aquí. 2. Nos llega con todos los datos. 3. Te respondemos con disponibilidad y presupuesto cerrado.</p>
             <div className="mini-metrics">
@@ -184,7 +185,7 @@ function App() {
                 {extras.map((extra) => (
                   <label className="extra-card" key={extra.id}>
                     <input type="checkbox" checked={chosen.includes(extra.id)} onChange={() => toggle(extra.id)} />
-                    <span><strong>{extra.name}</strong><small>{extra.detail}</small></span>
+                    <span><strong>{extra.name}</strong><small>{extra.detail}{extra.href && <> · <a href={extra.href} onClick={(e) => e.stopPropagation()} style={{ color: "var(--accent)" }}>Ver</a></>}</small></span>
                     <b>{extra.price} €</b>
                   </label>
                 ))}

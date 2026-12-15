@@ -22,14 +22,14 @@ const NAV = [
 
 const header = (active) => `
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="qp-header"><div class="wrap">
+<div class="qp-header" role="banner"><div class="qp-wrap">
   <a class="qp-brand" href="/"><img src="/assets/img/icon-180.png" alt="" width="42" height="42">El Quint Pi</a>
   <button class="qp-menu" aria-expanded="false" aria-controls="qp-nav" onclick="var n=document.getElementById('qp-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menú</button>
-  <nav class="qp-nav" id="qp-nav" aria-label="Principal">
+  <div class="qp-nav" id="qp-nav" role="navigation" aria-label="Principal">
     ${NAV.map(([k, h, t]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
-    <a class="cta" href="/reservas/"${active === "reservas" ? ' aria-current="page"' : ""}>Reservar</a>
-  </nav>
-</div></header>`;
+    <a class="qp-cta" href="/reservas/"${active === "reservas" ? ' aria-current="page"' : ""}>Reservar</a>
+  </div>
+</div></div>`;
 
 const footer = () => `
 <div class="qp-footer" role="contentinfo"><div class="qp-wrap">
@@ -100,10 +100,11 @@ for (const l of landings) {
     // Preact: misma API que React pero ~10 veces más ligero
     alias: { react: "preact/compat", "react-dom": "preact/compat", "react/jsx-runtime": "preact/jsx-runtime" } });
 
-  write(l.path, `${head(l, "/assets/footer.css")}
+  write(l.path, `${head(l, "/assets/chrome.css")}
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>#root{position:relative}${l.css || ""}</style>
 </head>
-<body>
+<body>${header(l.nav)}
 <div id="root">${html}</div>
 ${footer()}
 <script src="/assets/js/${l.dir}.js" defer></script>
