@@ -7,7 +7,7 @@ Trufiturismo, Retiros, Excursiones y Reservas.
 
 | Ruta | Qué es |
 |---|---|
-| `config.json` | **Datos de contacto** (WhatsApp, teléfono, email, titular, NIF, redes). Rellénalos y vuelve a generar. |
+| `config.json` | **Datos de contacto** (WhatsApp, teléfono, email, titular, NIF, número de registro turístico (`registro`), redes). Rellénalos y vuelve a generar. |
 | `src/pages.mjs` | Textos de Inicio, La Casuta, Productos, Nosotros, Contacto, aviso legal y privacidad. |
 | `src/landings/*/App.jsx` | Secciones interactivas: trufiturismo, retiros, excursiones y reservas. |
 | `public/assets/` | Imágenes (WebP optimizado), fuentes locales y CSS. |

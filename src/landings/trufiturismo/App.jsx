@@ -1,5 +1,5 @@
 import React from "react";
-import { sendRequest, goReserve, SITE } from "../../shared/contact.js";
+import { sendRequest, SITE } from "../../shared/contact.js";
 const packs = [
   {
     name: 'Experiencia Básica',
@@ -16,7 +16,7 @@ const packs = [
     price: '128 € / persona',
     tone: 'Gastronomía de temporada',
     featured: true,
-    includes: ['Búsqueda de trufa', 'Showcooking', 'Comida degustación', 'Maridaje', 'Cesta gourmet'],
+    includes: ['Búsqueda de trufa', 'Cocina de la trufa en directo', 'Comida de temporada', 'Vino de la zona'],
   },
   {
     name: 'Fin de Semana Trufero',
@@ -24,7 +24,7 @@ const packs = [
     people: 'Parejas y grupos',
     price: 'Desde 245 €',
     tone: 'Escapada rural completa',
-    includes: ['Alojamiento', 'Desayuno', 'Experiencia completa', 'Cena temática', 'Actividades rurales'],
+    includes: ['Noche en La Casuta', 'Salida trufera', 'Cena con trufa', 'Paseo por el pinar'],
   },
 ];
 
@@ -38,10 +38,11 @@ const gallery = [
 ];
 
 const faqs = [
-  ['¿Cuánto dura la experiencia?', 'Entre 2 horas y media y un fin de semana completo, según el pack elegido. Siempre reservamos tiempo para paseo, explicación y degustación sin prisas.'],
+  ['¿Ya se puede reservar?', 'Todavía no. El trufiturismo es un proyecto que pondremos en marcha a medio plazo. Escríbenos y te avisaremos cuando abramos la primera temporada. Mientras tanto, puedes pedirnos trufa fresca en la página de productos.'],
+  ['¿Cuánto dura la experiencia?', 'Lo previsto es entre 2 horas y media y un fin de semana completo, según el formato. Siempre reservamos tiempo para paseo, explicación y degustación sin prisas.'],
   ['¿Qué ropa se recomienda?', 'Calzado cómodo de campo, abrigo por capas y una prenda impermeable ligera en invierno. La finca está en entorno natural y el terreno puede estar húmedo.'],
   ['¿Pueden venir niños?', 'Sí. Es una actividad muy sensorial para familias; recomendamos avisar la edad para adaptar el ritmo del paseo y la degustación.'],
-  ['¿Puedo traer mi mascota?', 'Por bienestar de los perros truferos, las mascotas externas no participan en la salida. Podemos orientar opciones de estancia cercanas.'],
+  ['¿Puedo traer mi mascota?', 'Por bienestar de nuestros perros truferos, las mascotas no participan en la salida. Si te alojas en La Casuta, tu perro puede quedarse allí descansando.'],
   ['¿Cuál es la temporada de trufa negra?', 'La temporada principal de Tuber melanosporum suele ir de diciembre a marzo, dependiendo del clima y la maduración de cada campaña.'],
   ['¿Qué ocurre si hay mal tiempo?', 'Si las condiciones impiden disfrutar la salida, se propone cambio de fecha o alternativa gastronómica bajo cubierta según disponibilidad.'],
 ];
@@ -49,7 +50,7 @@ const faqs = [
 function Button({ children, variant = 'primary', pack }) {
   const onClick = variant === 'ghost'
     ? () => document.getElementById('packs').scrollIntoView({ behavior: 'smooth' })
-    : () => goReserve({ extra: 'truffle', ...(pack ? { nota: pack } : {}) });
+    : () => sendRequest(`Hola, me interesa el trufiturismo${pack ? ` (${pack})` : ''} en El Quint Pi. Avisadme cuando esté disponible.`);
   return <button className={`btn ${variant}`} type="button" onClick={onClick}>{children}</button>;
 }
 
@@ -178,12 +179,12 @@ function App() {
           <div className="hero-art" aria-hidden="true" />
           <div className="hero-inner reveal">
             <div>
-              <span className="eyebrow">Trufiturismo privado · Higueruela, Albacete</span>
+              <span className="eyebrow">Trufiturismo en preparación · Higueruela, Albacete</span>
               <h1>Descubre el mundo de la trufa negra</h1>
-              <p className="sub">Adéntrate en el monte mediterráneo con perros truferos, descubre el ritual de la recolección y termina alrededor de la mesa con aromas intensos, producto local y calma rural.</p>
+              <p className="sub">Adéntrate en el monte mediterráneo con perros truferos, descubre el ritual de la recolección y termina alrededor de la mesa con producto local y calma rural. Estamos preparando esta experiencia a medio plazo: todavía no se puede reservar.</p>
               <div className="hero-actions">
-                <Button>Reservar experiencia</Button>
-                <Button variant="ghost">Ver packs</Button>
+                <Button>Avísame cuando abra</Button>
+                <Button variant="ghost">Ver formatos previstos</Button>
               </div>
             </div>
             <aside className="video-card" aria-label="Nuestros perros truferos">
@@ -203,10 +204,10 @@ function App() {
               <div className="experience-grid">
                 <article className="story large reveal">
                   <div><h3>Perros truferos, monte y recolección real.</h3><p>La salida comienza con una introducción al terreno y al trabajo de los perros. Caminamos entre encinas, observamos señales del suelo y, cuando el perro marca, se extrae la trufa con cuidado para proteger el trufero.</p></div>
-                  <div><p>Después llega la parte gastronómica: aroma, conservación, laminado y degustación con productos de la zona. Una experiencia auténtica, limitada y guiada por anfitriones que conocen cada rincón de la finca.</p><div className="season"><span className="chip">Temporada: diciembre–marzo</span><span className="chip">Grupos reducidos</span><span className="chip">Producto local</span></div></div>
+                  <div><p>Después llega la parte gastronómica: aroma, conservación, laminado y degustación con productos de la zona. Una experiencia auténtica, en grupos pequeños y guiada por la familia, que conoce cada rincón de la finca.</p><div className="season"><span className="chip">Temporada: diciembre–marzo</span><span className="chip">Grupos reducidos</span><span className="chip">Producto local</span></div></div>
                 </article>
-                <article className="story reveal"><h3>Degustación</h3><p>Cata sencilla y elegante para entender intensidad, textura y maridajes de la trufa negra de invierno.</p></article>
-                <article className="story reveal"><h3>Gastronomía</h3><p>Desde showcooking hasta cena temática, cada plato está pensado para respetar el aroma de la trufa.</p></article>
+                <article className="story reveal"><h3>Degustación</h3><p>Cata sencilla para entender intensidad, textura y maridajes de la trufa negra de invierno.</p></article>
+                <article className="story reveal"><h3>Gastronomía</h3><p>Platos sencillos de temporada pensados para respetar el aroma de la trufa.</p></article>
               </div>
             </div>
           </section>
@@ -214,8 +215,8 @@ function App() {
           <section className="packs" id="packs">
             <div className="wrap">
               <div className="section-head reveal">
-                <div><p className="kicker">Packs premium</p><h2>Elige tu manera de vivir la trufa.</h2></div>
-                <p className="lead">Tres formatos diseñados para parejas, familias y pequeños grupos que buscan naturaleza, exclusividad y una mesa memorable.</p>
+                <div><p className="kicker">Formatos previstos</p><h2>Así queremos que vivas la trufa.</h2></div>
+                <p className="lead">Tres formatos pensados para parejas, familias y grupos pequeños. Son una propuesta: precios y contenidos pueden cambiar antes de abrir.</p>
               </div>
               <div className="pack-grid">
                 {packs.map((pack) => (
@@ -223,9 +224,9 @@ function App() {
                     <small>{pack.tone}</small><h3>{pack.name}</h3>
                     <div className="meta"><span>{pack.duration}</span><span>{pack.people}</span></div>
                     <div className="price">{pack.price}</div>
-                    <small style={{ display: "block", marginTop: -6, opacity: .75 }}>(sin servicio aún)</small>
+                    <small style={{ display: "block", marginTop: -6, opacity: .75 }}>Precio previsto · aún no disponible</small>
                     <ul>{pack.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-                    <Button pack={pack.name}>{pack.featured ? 'Reservar gourmet' : 'Reservar pack'}</Button>
+                    <Button pack={pack.name}>Me interesa</Button>
                   </article>
                 ))}
               </div>
@@ -252,7 +253,7 @@ function App() {
 
           <section className="final">
             <div className="wrap cta reveal">
-              <div><p className="kicker">Reserva privada</p><h2>Vive la auténtica experiencia trufera en plena naturaleza.</h2><p>Un plan exclusivo para saborear el invierno, aprender del territorio y compartir una mesa con identidad manchega.</p><Button>Reserva ahora</Button></div>
+              <div><p className="kicker">Lista de espera</p><h2>¿Quieres ser de los primeros en buscar trufa con nosotros?</h2><p>Escríbenos y te avisaremos cuando abramos la primera temporada. Sin compromiso.</p><Button>Avísame cuando abra</Button></div>
             </div>
           </section>
         </main>
