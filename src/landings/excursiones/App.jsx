@@ -6,27 +6,20 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "cardRoundness": 26
 }/*EDITMODE-END*/;
 
-const filters = ["naturaleza", "senderismo", "gastronomía", "pueblos", "miradores", "cultura", "actividades familiares", "aventura", "relax"];
+const filters = ["naturaleza", "senderismo", "gastronomía", "pueblos", "miradores", "cultura", "actividades familiares", "relax"];
 
 const excursions = [
   { title: "Senderos naturales de Higueruela", dist: "0–6 km", duration: "2 h", difficulty: "Fácil", cat: "naturaleza", tags:["senderismo","familias"], desc: "Caminos de cereal, sabina y monte bajo para descubrir el paisaje manchego sin prisas.", tone:"green", pin:[46,45] },
   { title: "Ruta de los molinos", dist: "8 km", duration: "3 h", difficulty: "Media", cat: "senderismo", tags:["miradores","cultura"], desc: "Un itinerario rural entre arquitectura tradicional, viento y vistas abiertas al altiplano.", tone:"ochre", pin:[38,38] },
   { title: "Caminatas entre almendros", dist: "3 km", duration: "90 min", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Especialmente luminosa en floración: paseo fotográfico, picnic y degustación local opcional.", tone:"rose", pin:[51,52] },
-  { title: "Miradores rurales", dist: "5–12 km", duration: "2,5 h", difficulty: "Fácil", cat: "miradores", tags:["naturaleza","fotografía"], desc: "Paradas escogidas para atardeceres, cielos limpios y panorámicas de la comarca.", tone:"sky", pin:[55,33] },
-  { title: "Rutas BTT por pistas", dist: "10–24 km", duration: "4 h", difficulty: "Media", cat: "aventura", tags:["senderismo","naturaleza"], desc: "Circuitos en bicicleta por caminos anchos, ramblas secas y tramos de monte. Trae tu bici.", tone:"terra", pin:[41,57] },
+  { title: "Subida al cerro de las Tres Piedras y descenso por la Muela", dist: "", duration: "", difficulty: "", cat: "senderismo", tags:["miradores","naturaleza"], desc: "Ruta a pie con subida al cerro de las Tres Piedras y bajada por la Muela, con vistas abiertas sobre el altiplano.", tone:"sky", pin:[55,33] },
+  { title: "Visita a La Graja", dist: "", duration: "", difficulty: "", cat: "cultura", tags:["naturaleza","familias"], desc: "Yacimiento de una alquería andalusí en el término de Higueruela, excavada en los últimos años.", tone:"terra", pin:[41,57] },
   { title: "Observación de estrellas", dist: "7 km", duration: "2 h", difficulty: "Fácil", cat: "relax", tags:["naturaleza","familias"], desc: "Cielos oscuros lejos de la ciudad: una manta, unos prismáticos y, en invierno, chocolate caliente.", tone:"night", pin:[61,43] },
-  { title: "Rutas al amanecer", dist: "4 km", duration: "2 h", difficulty: "Fácil", cat: "naturaleza", tags:["miradores","senderismo"], desc: "Salida temprana con café de termo, aves esteparias y primera luz sobre los campos.", tone:"sun", pin:[49,30] },
-  { title: "Chinchilla de Montearagón", dist: "29 km", duration: "½ día", difficulty: "Fácil", cat: "pueblos", tags:["cultura","familias"], desc: "Casco histórico, cuevas, calles empedradas y una de las siluetas medievales más fotogénicas.", tone:"stone", pin:[72,66] },
-  { title: "Almansa monumental", dist: "30 km", duration: "½ día", difficulty: "Fácil", cat: "cultura", tags:["pueblos","gastronomía"], desc: "Castillo, bodegas, plazas históricas y una escapada perfecta para comer cocina manchega.", tone:"wine", pin:[24,72] },
-  { title: "Bonete y sus llanuras", dist: "15 km", duration: "3 h", difficulty: "Fácil", cat: "pueblos", tags:["naturaleza","relax"], desc: "Paseo tranquilo por patrimonio rural, campos abiertos y pequeñas paradas gastronómicas.", tone:"wheat", pin:[29,45] },
-  { title: "Montealegre del Castillo", dist: "22 km", duration: "½ día", difficulty: "Fácil", cat: "pueblos", tags:["cultura","miradores"], desc: "Historia, altura y vistas en un pueblo ideal para combinar patrimonio y almuerzo local.", tone:"clay", pin:[33,25] },
-  { title: "Hoya Gonzalo", dist: "18 km", duration: "2 h", difficulty: "Fácil", cat: "pueblos", tags:["familias","gastronomía"], desc: "Una visita cercana para descubrir vida rural, panadería local y paisajes de transición.", tone:"mint", pin:[64,59] },
-  { title: "Alpera entre viñedos", dist: "27 km", duration: "½ día", difficulty: "Fácil", cat: "gastronomía", tags:["pueblos","cultura"], desc: "Bodegas y arte rupestre en el entorno. Consulta horarios de visita antes de ir.", tone:"grape", pin:[18,49] },
+  { title: "Lagunas de Pétrola", dist: "", duration: "", difficulty: "", cat: "naturaleza", tags:["miradores","familias"], desc: "Laguna salada protegida, famosa por sus flamencos y otras aves acuáticas. Lleva prismáticos.", tone:"sun", pin:[49,30] },
+  { title: "Castellar de Meca", dist: "", duration: "", difficulty: "", cat: "cultura", tags:["pueblos","miradores"], desc: "Ruinas ibéricas en lo alto de un cerro, con caminos tallados en la roca y grandes vistas.", tone:"stone", pin:[72,66] },
+  { title: "Higueruela", dist: "", duration: "", difficulty: "", cat: "pueblos", tags:["cultura","familias"], desc: "El pueblo, a 2 km de El Quint Pi: un paseo por sus calles y su plaza.", tone:"wheat", pin:[29,45] },
   { title: "Bodegas locales y catas", dist: "12–30 km", duration: "2,5 h", difficulty: "Fácil", cat: "gastronomía", tags:["relax","cultura"], desc: "Bodegas de la zona con visitas y catas. Reserva directamente con cada bodega.", tone:"wine", pin:[22,58] },
-  { title: "Sabores manchegos", dist: "0–20 km", duration: "3 h", difficulty: "Fácil", cat: "gastronomía", tags:["familias","relax"], desc: "Restaurantes tradicionales, quesos, aceite, migas y experiencias gastronómicas rurales.", tone:"honey", pin:[53,68] },
-  { title: "Castillos e iglesias históricas", dist: "18–30 km", duration: "½ día", difficulty: "Fácil", cat: "cultura", tags:["pueblos","familias"], desc: "Ruta cultural por fortalezas, templos, museos rurales y relatos de tradición manchega.", tone:"ink", pin:[69,39] },
-  { title: "Ferias y tradiciones manchegas", dist: "Variable", duration: "1 día", difficulty: "Fácil", cat: "cultura", tags:["familias","gastronomía"], desc: "Agenda de mercados, fiestas locales y celebraciones para vivir el territorio como un vecino.", tone:"red", pin:[57,76] },
-  { title: "Aventura 4x4 y fotografía", dist: "10–28 km", duration: "4 h", difficulty: "Media", cat: "aventura", tags:["naturaleza","miradores"], desc: "Pistas rurales y paradas de fotografía de naturaleza. Consulta el estado de los caminos antes de salir.", tone:"charcoal", pin:[79,48] }
+  { title: "Sabores manchegos", dist: "0–20 km", duration: "3 h", difficulty: "Fácil", cat: "gastronomía", tags:["familias","relax"], desc: "Restaurantes tradicionales, quesos, aceite, migas y experiencias gastronómicas rurales.", tone:"honey", pin:[53,68] }
 ];
 
 const seasons = {
@@ -39,7 +32,7 @@ const seasons = {
 const blogs = [
   ["Qué ver cerca de Higueruela", "Itinerario de 48 horas con pueblos, miradores y mesa manchega."],
   ["Mejores rutas para caminar", "Senderos fáciles, BTT y opciones para viajar con niños."],
-  ["Escapadas rurales auténticas", "Planes tranquilos para desconectar sin alejarte más de 30 km."],
+  ["Escapadas rurales auténticas", "Planes tranquilos para desconectar cerca de casa."],
   ["Turismo rural en Albacete", "Guía práctica de temporadas y experiencias locales."]
 ];
 
@@ -81,7 +74,7 @@ function App() {
             </div>
             <dl className="quickStats" aria-label="Resumen turístico">
               <div><dt>{excursions.length}</dt><dd>ideas de escapada</dd></div>
-              <div><dt>≈30 km</dt><dd>a la redonda</dd></div>
+              <div><dt>2 km</dt><dd>hasta Higueruela</dd></div>
               <div><dt>4</dt><dd>temporadas</dd></div>
             </dl>
           </div>
@@ -100,7 +93,7 @@ function App() {
       <section className="cardsSection" id="excursiones" aria-labelledby="cards-title">
         <div className="sectionHead">
           <div><p className="eyebrow dark">Ideas por tu cuenta</p><h2 id="cards-title">Qué ver y hacer cerca de Higueruela</h2></div>
-          <p>{visible.length} ideas. Distancias y duraciones aproximadas desde El Quint Pi: compruébalas antes de salir.</p>
+          <p>{visible.length} ideas. Datos aproximados: compruébalos antes de salir.</p>
         </div>
         <div className="cards">
           {visible.map((item, index) => <ExcursionCard key={item.title} item={item} index={index} onInfo={() => setSelected(item)} onReserve={reserve} />)}
@@ -150,12 +143,11 @@ function App() {
 function MapPanel({ excursions, selected, setSelected, compact }) {
   return <aside className={compact ? "mapPanel compact" : "mapPanel"} aria-label="Mapa de experiencias en la zona">
     <div className="mapCanvas">
-      <div className="radius">30 km</div>
-      <span className="place hig">Higueruela</span><span className="place chin">Chinchilla</span><span className="place alm">Almansa</span><span className="place alp">Alpera</span>
+      <span className="place hig">Higueruela</span>
       {excursions.map((item, i) => <button key={`${item.title}-${i}`} className={selected.title === item.title ? "pin active" : "pin"} style={{left:`${item.pin[0]}%`, top:`${item.pin[1]}%`, animationDelay:`${i * 90}ms`}} onClick={() => setSelected(item)} aria-label={`Ver ${item.title}`}><span></span></button>)}
       <svg className="roads" viewBox="0 0 600 420" aria-hidden="true"><path d="M95 230 C180 150 245 285 330 205 S470 120 530 220"/><path d="M180 80 C230 170 220 260 305 340 C390 260 420 250 525 300"/><path d="M70 315 C180 280 250 335 380 300 S500 365 565 280"/></svg>
     </div>
-    <div className="mapLegend"><b>{selected.title}</b><span>{selected.dist} · {selected.duration}</span></div>
+    <div className="mapLegend"><b>{selected.title}</b><span>{[selected.dist, selected.duration].filter(Boolean).join(" · ")}</span></div>
   </aside>;
 }
 
@@ -163,7 +155,7 @@ function ExcursionCard({ item, index, onInfo, onReserve }) {
   return <article className={`card ${item.tone}`} style={{animationDelay:`${Math.min(index, 8)*45}ms`}}>
     <div className="photo" role="img" aria-label={`Imagen ilustrada de ${item.title}`}><span>{item.cat}</span></div>
     <div className="cardBody">
-      <div className="meta"><span>{item.dist}</span><span>{item.duration}</span><span>{item.difficulty}</span></div>
+      <div className="meta">{[item.dist, item.duration, item.difficulty].filter(Boolean).map((v) => <span key={v}>{v}</span>)}</div>
       <h3>{item.title}</h3><p>{item.desc}</p>
       <div className="actions"><button className="ghost" onClick={onInfo}>Más información</button><button onClick={() => onReserve(item.title)}>Preguntar</button></div>
     </div>

@@ -28,3 +28,7 @@
 .qp-wa:hover{background:#17623f}.qp-wa svg{width:22px;height:22px;fill:currentColor}
 @media (max-width:600px){.qp-wa span{display:none}.qp-wa{padding:0;width:56px;height:56px;justify-content:center}}
 .tag-soon{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:rgba(93,106,72,.14);color:#5D6A48;font:700 .72rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.qp-libro{padding:40px 0 0;position:relative;z-index:2}
+.qp-libro picture,.qp-libro img{display:block;width:100%;height:auto;border-radius:18px}
+.qp-libro img{box-shadow:0 18px 50px rgba(33,26,22,.25);background:#141210}
+.qp-libro + .qp-footer{margin-top:40px}

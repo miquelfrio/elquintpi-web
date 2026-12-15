@@ -38,7 +38,16 @@ const header = (active) => `
 const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>`;
 const floatingWa = () => config.whatsapp ? `<a class="qp-wa" href="${waLink("Hola, tengo una pregunta sobre El Quint Pi.")}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${waIcon}<span>¿Hablamos?</span></a>` : "";
 
-const footer = () => `
+// Banner del libro de Miquel (imagen de escritorio o de móvil según la pantalla)
+const bookBanner = `
+<aside class="qp-libro" aria-label="Libro: El gran lobo gris de Higueruela"><div class="qp-wrap">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/assets/img/libro-lobo-mob-720.webp 720w, /assets/img/libro-lobo-mob-1080.webp 1080w" sizes="calc(100vw - 40px)" width="1080" height="1350">
+    <img src="/assets/img/libro-lobo-desk-1920.webp" srcset="/assets/img/libro-lobo-desk-1280.webp 1280w, /assets/img/libro-lobo-desk-1920.webp 1920w, /assets/img/libro-lobo-desk-2880.webp 2880w" sizes="(max-width: 1200px) calc(100vw - 40px), 1160px" width="1920" height="600" loading="lazy" decoding="async" alt="El gran lobo gris de Higueruela, trilogía de Miquel Hernández Espuig. «Hay historias que la tierra solo susurra cuando cree que nadie la escucha.» Un lobo que guarda la memoria de un pueblo. Una niña que tendrá que heredarla. Llega en 2027.">
+  </picture>
+</div></aside>`;
+
+const footer = () => `${bookBanner}
 <div class="qp-footer" role="contentinfo"><div class="qp-wrap">
   <div class="qp-cols">
     <div><h4>El Quint Pi</h4><p>Cabaña centenaria entre pinos.<br>${esc(config.direccion)}.</p>
