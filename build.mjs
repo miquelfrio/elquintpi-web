@@ -59,6 +59,11 @@ const footer = () => `${bookBanner}
 </div></div>
 ${floatingWa()}`;
 
+// Cloudflare Web Analytics (sin cookies). Solo se añade si config.json tiene el token del sitio.
+const analytics = config.cfAnalyticsToken
+  ? `\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: config.cfAnalyticsToken })}'></script>`
+  : "";
+
 const head = ({ title, description, path: p, noindex }, css = "/assets/site.css") => `<!doctype html>
 <html lang="es">
 <head>
@@ -95,7 +100,7 @@ for (const pg of pages(config)) {
 ${["/", "/alojamiento/"].includes(pg.path) ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </head>
 <body>${header(pg.nav)}
-<main id="main">${pg.body}</main>${footer()}
+<main id="main">${pg.body}</main>${footer()}${analytics}
 </body></html>`);
 }
 
@@ -126,7 +131,7 @@ for (const l of landings) {
 <body>${header(l.nav)}
 <div id="root">${html}</div>
 ${footer()}
-<script src="/assets/js/${l.dir}.js" defer></script>
+<script src="/assets/js/${l.dir}.js" defer></script>${analytics}
 </body></html>`);
 }
 fs.rmSync(tmp, { recursive: true, force: true });

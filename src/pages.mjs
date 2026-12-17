@@ -306,7 +306,9 @@ export const pages = (c) => [
   <h2>Tus derechos</h2>
   <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al contacto indicado, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
   <h2>Cookies</h2>
-  <p>Este sitio no instala cookies propias ni de terceros. Las fuentes y las imágenes se sirven desde el propio sitio.</p>
+  <p>Este sitio no instala cookies propias ni de terceros. Las fuentes y las imágenes se sirven desde el propio sitio.</p>${c.cfAnalyticsToken ? `
+  <h2>Estadísticas de visitas</h2>
+  <p>Para saber cuántas personas visitan la web usamos Cloudflare Web Analytics, que no usa cookies ni almacenamiento en tu navegador y no identifica a cada visitante. Solo vemos datos agregados: número de visitas, páginas vistas, país aproximado, web de procedencia y tipo de dispositivo. No guardamos ni vemos tu dirección IP. La base legal es nuestro interés legítimo en conocer el uso de la web. Cloudflare trata estos datos como encargado según su política de privacidad (cloudflare.com/privacypolicy).</p>` : ""}
 </div>`,
   },
   {
